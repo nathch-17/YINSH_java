@@ -1,4 +1,4 @@
 package org.example.model.actions;
 
-public class Action {
+public abstract class Action {
 }
