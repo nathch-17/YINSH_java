@@ -1,4 +1,4 @@
-package org.example.actions;
+package org.example.model.actions;
 
 import java.util.Set;
 public class RemoveLine extends Action {

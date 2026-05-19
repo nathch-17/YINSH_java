@@ -1,6 +1,4 @@
-package org.example.actions;
-
-import java.security.PublicKey;
+package org.example.model.actions;
 
 public class Move extends Action {
 
