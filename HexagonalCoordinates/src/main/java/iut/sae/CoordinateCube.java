@@ -1,8 +1,8 @@
 package iut.sae;
 
 import enumeration.Mode;
-
-import java.awt.*;*
+import exception.InvalideParameterException;
+import java.awt.*;
 
 public class CoordinateCube extends Coordinate {
     private int q;
@@ -37,41 +37,45 @@ public class CoordinateCube extends Coordinate {
 
     @Override
     public Coordinate NO(Mode mode) {
-        Coordinate co = (mode.equals(Mode.FLAT))?;
+        return (mode.equals(Mode.FLAT))?new CoordinateCube(q-1,r,s+1):new CoordinateCube(q,r-1,s+1);
     }
 
     @Override
     public Coordinate NE(Mode mode) {
-        return null;
+        return new CoordinateCube(q+1,r-1,s);
     }
 
     @Override
     public Coordinate E(Mode mode) {
-        return null;
+        if(mode.equals(Mode.FLAT)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateCube(q+1,r,s-1);
     }
 
     @Override
     public Coordinate O(Mode mode) {
-        return null;
+        if(mode.equals(Mode.FLAT)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateCube(q-1,r,s+1);
     }
 
     @Override
     public Coordinate N(Mode mode) {
-        return null;
+        if(mode.equals(Mode.POINTY)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateCube(q,r-1,s+1);
     }
 
     @Override
     public Coordinate S(Mode mode) {
-        return null;
+        if(mode.equals(Mode.POINTY)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateCube(q,r+1,s-1);
     }
 
     @Override
     public Coordinate SO(Mode mode) {
-        return null;
+        return new CoordinateCube(q-1,r+1,s);
     }
 
     @Override
     public Coordinate SE(Mode mode) {
-        return null;
+        return (mode.equals(Mode.FLAT))?new CoordinateCube(q+1,r,s-1):new CoordinateCube(q,r+1,s-1);
     }
 }
