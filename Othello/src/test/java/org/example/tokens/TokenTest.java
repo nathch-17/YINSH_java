@@ -1,5 +1,9 @@
 package org.example.tokens;
 
+import org.example.model.Team;
+import org.example.model.tokens.Pawn;
+import org.example.model.tokens.Ring;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class TokenTest {

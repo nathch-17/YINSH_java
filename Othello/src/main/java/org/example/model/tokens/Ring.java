@@ -1,4 +1,6 @@
-package org.example.tokens;
+package org.example.model.tokens;
+
+import org.example.model.Team;
 
 public class Ring extends Token{
     public Ring(Team color) {

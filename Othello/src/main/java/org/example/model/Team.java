@@ -1,4 +1,4 @@
-package org.example.tokens;
+package org.example.model;
 
 import java.awt.*;
 

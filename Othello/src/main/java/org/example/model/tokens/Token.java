@@ -1,4 +1,6 @@
-package org.example.tokens;
+package org.example.model.tokens;
+
+import org.example.model.Team;
 
 public abstract class Token {
     protected Team team;
