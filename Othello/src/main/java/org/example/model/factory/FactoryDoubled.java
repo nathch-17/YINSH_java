@@ -1,5 +1,6 @@
 package org.example.model.factory;
 
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateDoubled;
 import org.example.model.Team;
@@ -38,7 +39,7 @@ public class FactoryDoubled implements IFactory{
             }
         }
 
-        return new State(board, Team.WHITE, new ArrayList<>());
+        return new State(board, Team.WHITE, new ArrayList<>(), Mode.POINTY);
     }
 
     @Override

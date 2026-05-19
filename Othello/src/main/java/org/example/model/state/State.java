@@ -1,5 +1,7 @@
 package org.example.model.state;
 
+import enumeration.Direction;
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
@@ -14,8 +16,14 @@ public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
     private List<Set<Coordinate>> lines;
-
-    public State(Map<Coordinate, Token> board, Team turn, List<Set<Coordinate>> lines){
+    private Mode mode;
+    private static final List<Direction> AXES_POINTY = List.of(
+            Direction.E,Direction.NE,Direction.SE
+    );
+    private static final List<Direction> AXES_FLAT = List.of(
+            Direction.N,Direction.NE,Direction.SE
+    );
+    public State(Map<Coordinate, Token> board, Team turn, List<Set<Coordinate>> lines,Mode mode){
         this.board = board;
         this.turn = turn;
         this.lines = lines;
@@ -72,15 +80,13 @@ public class State implements IState{
         if(turn == Team.WHITE) nextTurn = Team.BLACK;
         else nextTurn = Team.WHITE;
 
-        return new State(newBoard,nextTurn,);
+        List<Set<Coordinate>> newLines = compteLesLignes(newBoard);
+
+        return new State(newBoard,nextTurn,newLines);
 
 
     }
 
-    @Override
-    public IState removeLine(RemoveLine removeLine) {
-        return null;
-    }
 
     @Override
     public Set<Coordinate> availableMoves(Coordinate from) {
@@ -133,7 +139,7 @@ public class State implements IState{
 
     }
 
-    public List<Set<Coordinate>> compteLesLignes(HashMap<> board){
+
 
 
     }
