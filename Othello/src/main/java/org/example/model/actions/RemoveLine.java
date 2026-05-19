@@ -1,5 +1,7 @@
 package org.example.model.actions;
 
+import iut.sae.Coordinate;
+
 import java.util.Set;
 public class RemoveLine extends Action {
     private Set<Coordinate> line ;
