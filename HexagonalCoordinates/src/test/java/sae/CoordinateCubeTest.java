@@ -1,10 +1,13 @@
-package iut.sae;
+package sae;
 
+import iut.sae.CoordinateCube;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CoordinateCubeTest {
+
     @Test
     void testConstructeur(){
         CoordinateCube consCube = new CoordinateCube(1, 2, -3);

@@ -10,6 +10,7 @@ public class CoordinateCube extends Coordinate {
     private int s;
 
     public CoordinateCube(int q, int r, int s) {
+        if(q+r+s != 0)throw new IllegalArgumentException("coordonnées invalide dans le systeme");
         this.q = q;
         this.r = r;
         this.s = s;
