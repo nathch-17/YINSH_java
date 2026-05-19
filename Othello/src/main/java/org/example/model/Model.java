@@ -51,7 +51,7 @@ public class Model {
     }
 
     public List<Coordinate> getPawn(Team team) {// 9
-        return currentState.
+        return currentState.pawn(team);
     }
 
     public Team getTurn() {// 10

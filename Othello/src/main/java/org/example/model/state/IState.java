@@ -1,8 +1,12 @@
 package org.example.model.state;
 
+<<<<<<< HEAD
 
 public class IState {
 
+=======
+import iut.sae.Coordinate;
+>>>>>>> Othello
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
 import org.example.model.tokens.Token;
@@ -28,5 +32,8 @@ public interface IState {
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         return null; // à implémenter
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> Othello
 }

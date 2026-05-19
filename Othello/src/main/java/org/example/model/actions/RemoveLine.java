@@ -1,6 +1,9 @@
 package org.example.model.actions;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> Othello
 import iut.sae.Coordinate;
 
 import java.util.Set;
