@@ -3,7 +3,8 @@
 **/target/
 
 *.class
-**/groupe3_cn_eb_af_nq.iml
+**/Othello.iml
+**/HexagonalCoordinates.iml
 **/.idea
 **/.mvn
 **/.metadata
