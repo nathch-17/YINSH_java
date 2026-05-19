@@ -1,5 +1,7 @@
 package org.example.model.state;
 
+import enumeration.Direction;
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
@@ -112,22 +114,90 @@ public class State implements IState{
 
     @Override
     public IState removeLine(RemoveLine removeLine){
-        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+        Set<Coordinate> line = removeLine.getLine();
+        Coordinate ring = removeLine.getRing();
 
-        for(Coordinate c : removeLine.getLine()){//Retire les pions de la ligne
-            newBoard.remove(c);
-
+        if (line == null || line.size() != 5) {
+            throw new RuntimeException("La ligne doit contenir exactement 5 cases");
+        }
+        Team lineTeam = null;
+        for (Coordinate c : line) {
+            Token t = board.get(c);
+            if (!(t instanceof Pawn)) {
+                throw new RuntimeException("La ligne ne contient pas que des pions");
+            }
+            if (lineTeam == null) {
+                lineTeam = t.getTeam();
+            } else if (t.getTeam() != lineTeam) {
+                throw new RuntimeException("Les pions ne sont pas tous de la même équipe");
+            }
+        }
+        Token ringToken = board.get(ring);
+        if (!(ringToken instanceof Ring) || ringToken.getTeam() != lineTeam) {
+            throw new RuntimeException("L'anneau ne correspond pas à la bonne équipe");
         }
 
-        newBoard.remove(removeLine.getRing());//Retire l'anneau
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+
+        for (Coordinate c : line) {
+            newBoard.put(c, null);
+        }
+
+        newBoard.put(ring, null);
+
         List<Set<Coordinate>> newLines = compteLesLignes(newBoard);
 
-        return new State(newBoard, turn, newLines);
+        Team newTurn = newLines.isEmpty() ? turn.other() : turn;
+
+        return new State(newBoard, newTurn, newLines);
 
     }
 
-    public List<Set<Coordinate>> compteLesLignes(HashMap<> board){
+    public static List<Set<Coordinate>> compteLesLignes(Map<Coordinate, Token> board) {
+        List<Set<Coordinate>> result = new ArrayList<>();
+        Direction[] directions = {Direction.NO, Direction.NE, Direction.E};
 
+        for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
+            if (!(entry.getValue() instanceof Pawn)) continue;
 
+            Coordinate start = entry.getKey();
+            Team team = entry.getValue().getTeam();
+
+            for (Direction dir : directions) {
+                for (Direction direction : directions) {
+                    // Vérifier que c'est le début d'une ligne
+                    try {
+                        Coordinate prev = start.toDir(Mode.POINTY, dir.opposite());
+                        Token prevToken = board.get(prev);
+                        if (prevToken instanceof Pawn && prevToken.getTeam() == team) {
+                            continue;
+                        }
+                    } catch (Exception ignored) {
+                    }
+
+                    // Compter les pions consécutifs
+                    List<Coordinate> lineCoords = new ArrayList<>();
+                    lineCoords.add(start);
+
+                    try {
+                        Coordinate current = start.toDir(Mode.POINTY, dir);
+                        while (board.containsKey(current) && board.get(current) instanceof Pawn
+                                && board.get(current).getTeam() == team) {
+                            lineCoords.add(current);
+                            current = current.toDir(Mode.POINTY, dir);
+                        }
+                    } catch (Exception ignored) {
+                    }
+
+                    if (lineCoords.size() >= 5) {
+                        for (int i = 0; i <= lineCoords.size() - 5; i++) {
+                            result.add(new HashSet<>(lineCoords.subList(i, i + 5)));
+                        }
+                    }
+                }
+            }
+            return result;
+        }
+        return result;
     }
 }
