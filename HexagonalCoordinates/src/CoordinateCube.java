@@ -1,4 +1,6 @@
-public class CoordinateCube {
+import enumeration.Mode;
+
+public class CoordinateCube extends Coordinate {
     private int q;
     private int r;
     private int s;
@@ -22,4 +24,48 @@ public class CoordinateCube {
     }
 
 
+    @Override
+    public Point to2DCoordinate() {
+        return null;
+    }
+
+    @Override
+    public Coordinate NO(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate NE(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate E(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate O(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate N(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate S(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate SO(Mode mode) {
+        return null;
+    }
+
+    @Override
+    public Coordinate SE(Mode mode) {
+        return null;
+    }
 }
