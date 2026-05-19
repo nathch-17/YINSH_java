@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>groupe3_cn_eb_af_nq</artifactId>
+    <artifactId>Othello</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
