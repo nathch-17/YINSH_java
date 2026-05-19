@@ -1,7 +1,7 @@
+package iut.sae;
+
 import enumeration.Mode;
 import org.junit.jupiter.api.Test;
-
-import java.security.InvalidParameterException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
