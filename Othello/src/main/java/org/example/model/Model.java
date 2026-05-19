@@ -31,7 +31,7 @@ public class Model {
     }
 
     public void removeLine(Set<Coordinate> line, Coordinate ring) {// 4
-        currentState =currentState.removeLine(line , ring) ;
+        currentState = currentState.removeLine(line , ring) ;
     }
 
     public Map<Coordinate, Token> getBoard() {// 5

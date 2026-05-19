@@ -3,6 +3,7 @@ package org.example.model.state;
 import enumeration.Direction;
 import enumeration.Mode;
 import iut.sae.Coordinate;
+import iut.sae.CoordinateCube;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
@@ -10,6 +11,7 @@ import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
+import java.security.InvalidParameterException;
 import java.util.*;
 
 public class State implements IState{
@@ -27,6 +29,7 @@ public class State implements IState{
         this.board = board;
         this.turn = turn;
         this.lines = lines;
+        this.mode = mode;
     }
 
     public boolean isInFiled(Coordinate c){
@@ -52,10 +55,29 @@ public class State implements IState{
 
     @Override
     public IState move(Move move) {
-
-
         Coordinate from = move.getFrom();
         Coordinate to = move.getTo();
+
+        if (!lines.isEmpty()) {
+            throw new RuntimeException("Il y a une ligne a supprimer avant de jouer");
+        }
+
+        if (!board.containsKey(from) || !board.containsKey(to)) {
+            throw new IndexOutOfBoundsException("Coordonnée hors du terrain");
+        }
+
+        Token token = board.get(from);
+        if (!(token instanceof Ring) || token.getTeam() != turn) {
+            throw new IllegalArgumentException("La case de départ ne contient pas un anneau du joueur courant");
+
+        }
+
+
+
+        if (!availableMoves(from).contains(to)) {
+            throw new IllegalArgumentException("La case d'arrivée n'est pas atteignable");
+
+        }
 
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
 
@@ -63,26 +85,25 @@ public class State implements IState{
 
         newBoard.put(from, new Pawn(ring.getTeam()));
 
-        List<Coordinate> path = from.between(mode,to);
-
-        for (Coordinate c : path){
+        List<Coordinate> path = from.between(mode, to);
+        for (Coordinate c : path) {
             Token t = newBoard.get(c);
-            if(t instanceof Pawn pawn){
+            if (t instanceof Pawn pawn) {
                 Pawn flipped = (Pawn) pawn.clone();
                 flipped.changeTeam();
                 newBoard.put(c, flipped);
             }
         }
 
-        newBoard.put(to,ring.clone());
-        Team nextTurn;
 
-        if(turn == Team.WHITE) nextTurn = Team.BLACK;
+        newBoard.put(to, ring.clone());
+        Team nextTurn;
+        if (turn == Team.WHITE) nextTurn = Team.BLACK;
         else nextTurn = Team.WHITE;
 
-        List<Set<Coordinate>> newLines = getPawnsLines(newBoard);
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
 
-        return new State(newBoard,nextTurn,newLines);
+        return new State(newBoard, nextTurn, newLines, mode);
 
 
     }
@@ -90,7 +111,38 @@ public class State implements IState{
 
     @Override
     public Set<Coordinate> availableMoves(Coordinate from) {
-        return Set.of();
+        Set<Coordinate> result = new HashSet<>();
+        for (Direction dir : Direction.values()) {
+            try {
+
+                Coordinate current = from.toDir(mode, dir);
+                boolean hasJumpedPawn = false;
+                while (isInFiled(current)) {
+                    Token t = board.get(current);
+                    if (t instanceof Ring) {
+                        break;
+                    } else if (t instanceof Pawn) {
+                        hasJumpedPawn = true;
+                        current = current.toDir(mode, dir);
+                    } else {
+                        if (!hasJumpedPawn) {
+                            result.add(current);
+                        }
+                        current = current.toDir(mode, dir);
+                    }
+
+
+                }
+                if (hasJumpedPawn && isInFiled(current)) {
+                    result.add(current);
+                }
+
+
+            } catch (InvalidParameterException e) {
+                continue; // incompatble abec le mode
+            }
+        }
+        return result;
     }
 
     @Override
@@ -133,14 +185,11 @@ public class State implements IState{
         }
 
         newBoard.remove(removeLine.getRing());//Retire l'anneau
-        List<Set<Coordinate>> newLines = compteLesLignes(newBoard);
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
 
-        return new State(newBoard, turn, newLines);
-
-    }
-
-
-
+        return new State(newBoard, turn, newLines,mode);
 
     }
+
+
 }
