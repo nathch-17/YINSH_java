@@ -73,13 +73,6 @@ public class State implements IState{
         else nextTurn = Team.WHITE;
 
         return new State(newBoard,nextTurn,);
-
-
-    }
-
-    @Override
-    public IState removeLine(RemoveLine removeLine) {
-        return null;
     }
 
     @Override
