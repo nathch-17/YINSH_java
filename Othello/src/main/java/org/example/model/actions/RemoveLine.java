@@ -1,5 +1,6 @@
 package org.example.model.actions;
 
+
 import iut.sae.Coordinate;
 
 import java.util.Set;

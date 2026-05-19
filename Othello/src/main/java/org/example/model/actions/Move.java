@@ -1,5 +1,6 @@
 package org.example.model.actions;
 
+
 import iut.sae.Coordinate;
 
 public class Move extends Action {
@@ -27,4 +28,5 @@ public class Move extends Action {
     public void setTo(Coordinate to) {
         this.to = to;
     }
+
 }
