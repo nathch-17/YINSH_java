@@ -5,6 +5,7 @@
 *.class
 **/Othello.iml
 **/HexagonalCoordinates.iml
+**/groupe3_cn_eb_af_nq.iml
 **/.idea
 **/.mvn
 **/.metadata
