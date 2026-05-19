@@ -5,6 +5,7 @@
 *.class
 
 **/.idea
+**/.mvn
 **/.metadata
 **/.recommenders
 .DS_Store
