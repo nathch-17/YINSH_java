@@ -4,12 +4,10 @@ import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
+import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
@@ -60,21 +58,30 @@ public class State implements IState{
 
     @Override
     public Map<Coordinate, Token> board() {
-        return Map.of();
+        return board;
     }
 
     @Override
     public Map<Team, List<Coordinate>> rings() {
-        return Map.of();
+
+        Map<Team, List<Coordinate>> result = new HashMap<>();
+        result.put(Team.BLACK, new ArrayList<>());
+        result.put(Team.WHITE, new ArrayList<>());
+        for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
+            if (entry.getValue() instanceof Ring) {
+                result.get(entry.getValue().getTeam()).add(entry.getKey());
+            }
+        }
+        return result;
     }
 
     @Override
     public List<Set<Coordinate>> lines() {
-        return List.of();
+        return lines;
     }
 
     @Override
     public Team turn() {
-        return null;
+        return turn;
     }
 }
