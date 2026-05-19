@@ -1,5 +1,7 @@
 package org.example.model.actions;
 
+import iut.sae.Coordinate;
+
 public class Move extends Action {
 
     private Coordinate from ;
