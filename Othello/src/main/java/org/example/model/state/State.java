@@ -4,12 +4,10 @@ import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
+import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Token;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
@@ -45,7 +43,41 @@ public class State implements IState{
 
     @Override
     public IState move(Move move) {
-        return null;
+
+
+        Coordinate from = move.getFrom();
+        Coordinate to = move.getTo();
+
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+
+        Token ring = newBoard.get(from);
+
+        newBoard.put(from, new Pawn(ring.getTeam()));
+
+        List<Coordinate> path = from.between(mode,to);
+
+        for (Coordinate c : path){
+            Token t = newBoard.get(c);
+            if(t instanceof Pawn pawn){
+                Pawn flipped = (Pawn) pawn.clone();
+                flipped.changeTeam();
+                newBoard.put(c, flipped);
+            }
+        }
+
+        newBoard.put(to,ring.clone());
+        Team nextTurn;
+
+        if(turn == Team.WHITE) nextTurn = Team.BLACK;
+        else nextTurn = Team.WHITE;
+
+         return new State(newBoard,nextTurn,);
+
+
+
+
+
+
     }
 
     @Override
