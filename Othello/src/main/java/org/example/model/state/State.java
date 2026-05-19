@@ -4,6 +4,7 @@ import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
+import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
@@ -43,7 +44,37 @@ public class State implements IState{
 
     @Override
     public IState move(Move move) {
-        return null;
+
+
+        Coordinate from = move.getFrom();
+        Coordinate to = move.getTo();
+
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+
+        Token ring = newBoard.get(from);
+
+        newBoard.put(from, new Pawn(ring.getTeam()));
+
+        List<Coordinate> path = from.between(mode,to);
+
+        for (Coordinate c : path){
+            Token t = newBoard.get(c);
+            if(t instanceof Pawn pawn){
+                Pawn flipped = (Pawn) pawn.clone();
+                flipped.changeTeam();
+                newBoard.put(c, flipped);
+            }
+        }
+
+        newBoard.put(to,ring.clone());
+        Team nextTurn;
+
+        if(turn == Team.WHITE) nextTurn = Team.BLACK;
+        else nextTurn = Team.WHITE;
+
+        return new State(newBoard,nextTurn,);
+
+
     }
 
     @Override
@@ -75,6 +106,7 @@ public class State implements IState{
         return result;
     }
 
+
     @Override
     public List<Set<Coordinate>> lines() {
         return lines;
@@ -83,5 +115,26 @@ public class State implements IState{
     @Override
     public Team turn() {
         return turn;
+    }
+
+    @Override
+    public IState removeLine(RemoveLine removeLine){
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+
+        for(Coordinate c : removeLine.getLine()){//Retire les pions de la ligne
+            newBoard.remove(c);
+
+        }
+
+        newBoard.remove(removeLine.getRing());//Retire l'anneau
+        List<Set<Coordinate>> newLines = compteLesLignes(newBoard);
+
+        return new State(newBoard, turn, newLines);
+
+    }
+
+    public List<Set<Coordinate>> compteLesLignes(HashMap<> board){
+
+
     }
 }
