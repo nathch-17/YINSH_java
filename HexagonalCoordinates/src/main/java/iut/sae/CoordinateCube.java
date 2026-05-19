@@ -32,7 +32,7 @@ public class CoordinateCube extends Coordinate {
     @Override
     public Point to2DCoordinate() {
         int col = getQ()-getS()+9;
-        int row = this.getQ() + 5;
+        int row = this.getR() + 5;
         return new Point(row,col);
     }
 
