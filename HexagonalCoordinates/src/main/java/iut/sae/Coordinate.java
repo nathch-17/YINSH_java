@@ -1,3 +1,6 @@
+package iut.sae;
+
+
 import enumeration.Direction;
 import enumeration.Mode;
 import exception.DifferentAxisException;
@@ -5,6 +8,8 @@ import exception.DifferentAxisException;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import static enumeration.Direction.NO;
 
 public abstract class Coordinate {
 

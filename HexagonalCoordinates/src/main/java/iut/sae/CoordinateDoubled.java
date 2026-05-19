@@ -1,32 +1,21 @@
+package iut.sae;
+
 import enumeration.Mode;
 
-public class CoordinateCube extends Coordinate {
-    private int q;
-    private int r;
-    private int s;
+import java.awt.*;
 
-    public CoordinateCube(int q, int r, int s) {
-        this.q = q;
-        this.r = r;
-        this.s = s;
+public class CoordinateDoubled extends Coordinate{
+    private int y;
+    private int x;
+
+    public CoordinateDoubled(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
-
-    public int getQ() {
-        return q;
-    }
-
-    public int getR() {
-        return r;
-    }
-
-    public int getS() {
-        return s;
-    }
-
 
     @Override
     public Point to2DCoordinate() {
-        return null;
+        return new Point(x,y);
     }
 
     @Override
