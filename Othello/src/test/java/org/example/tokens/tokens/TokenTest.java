@@ -1,4 +1,4 @@
-package org.example.tokens;
+package org.example.tokens.tokens;
 
 import org.example.model.Team;
 import org.example.model.tokens.Pawn;
