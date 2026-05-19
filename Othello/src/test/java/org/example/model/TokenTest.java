@@ -1,6 +1,5 @@
-package org.example.tokens.tokens;
+package org.example.model;
 
-import org.example.model.Team;
 import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 
