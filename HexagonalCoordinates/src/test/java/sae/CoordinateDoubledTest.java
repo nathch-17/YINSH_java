@@ -5,9 +5,13 @@ import exception.InvalideParameterException;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateDoubled;
 
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 
-import static org.junit.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertThrows;
+import static org.testng.AssertJUnit.assertNotNull;
 
 
 public class CoordinateDoubledTest {

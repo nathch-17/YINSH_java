@@ -15,12 +15,11 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.InvalidParameterException;
 import java.util.*;
 
-
 public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
     private List<Set<Coordinate>> lines;
-    public Mode mode;
+    private Mode mode;
     private static final List<Direction> AXES_POINTY = List.of(
             Direction.E,Direction.NE,Direction.SE
     );
@@ -37,7 +36,6 @@ public class State implements IState{
     public boolean isInFiled(Coordinate c){
         return board.containsKey(c);
     }
-
 
     @Override
     public Team winner(){
@@ -247,6 +245,10 @@ public class State implements IState{
     @Override
     public IState removeLine(RemoveLine removeLine){
 
+        if(lines.isEmpty()){
+            throw new RuntimeException("Aucune ligne à supprimer");
+        }
+
         if(removeLine.getLine().size() != 5){
             throw new RuntimeException("La ligne doit contenir exactement 5 cases");
         }
@@ -287,7 +289,6 @@ public class State implements IState{
     }
 
 
-    public Mode getMode() {
-        return mode;
-    }
+
+
 }

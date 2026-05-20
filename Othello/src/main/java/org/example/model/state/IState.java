@@ -27,7 +27,6 @@ public interface IState {
 
     Team turn();
 
-
     List<Coordinate> pawns(Team team);
 
     Team winner();
