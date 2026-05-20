@@ -52,6 +52,19 @@ public class State implements IState{
 
     }
 
+    @Override
+    public IState removeToken(Coordinate c) {
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+        newBoard.remove(c);
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
+        return new State(newBoard, turn, newLines, mode);
+    }
+
+    @Override
+    public IState toggleToken(Coordinate position, Team team, Class<?> token) {
+        return null;
+    }
+
     public boolean equals(Object o){
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -213,6 +226,8 @@ public class State implements IState{
         return new State(newBoard, turn, newLines,mode);
 
     }
+
+
 
 
 }
