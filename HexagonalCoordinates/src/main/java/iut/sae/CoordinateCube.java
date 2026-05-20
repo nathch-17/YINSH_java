@@ -3,6 +3,7 @@ package iut.sae;
 import enumeration.Mode;
 import exception.InvalideParameterException;
 import java.awt.*;
+import java.util.Objects;
 
 public class CoordinateCube extends Coordinate {
     private int q;
@@ -10,10 +11,9 @@ public class CoordinateCube extends Coordinate {
     private int s;
 
     public CoordinateCube(int q, int r, int s) {
-<<<<<<< HEAD
-=======
+
         if(q+r+s != 0)throw new IllegalArgumentException("coordonnées invalide dans le systeme");
->>>>>>> Othello
+
         this.q = q;
         this.r = r;
         this.s = s;
@@ -35,7 +35,7 @@ public class CoordinateCube extends Coordinate {
     @Override
     public Point to2DCoordinate() {
         int col = getQ()-getS()+9;
-        int row = this.getQ() + 5;
+        int row = this.getR() + 5;
         return new Point(row,col);
     }
 
@@ -81,5 +81,17 @@ public class CoordinateCube extends Coordinate {
     @Override
     public Coordinate SE(Mode mode) {
         return (mode.equals(Mode.FLAT))?new CoordinateCube(q+1,r,s-1):new CoordinateCube(q,r+1,s-1);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof CoordinateCube other)) return false;
+        return this.q == other.q && this.r == other.r && this.s == other.s;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(q, r, s);
     }
 }

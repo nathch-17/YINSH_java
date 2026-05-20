@@ -1,6 +1,6 @@
 package org.example.model.factory;
 
-
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
 import iut.sae.CoordinateDoubled;
@@ -40,7 +40,7 @@ public class FactoryCube implements IFactory{
             }
         }
 
-        return new State(board, Team.WHITE, new ArrayList<>());
+        return new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
     }
 
     @Override

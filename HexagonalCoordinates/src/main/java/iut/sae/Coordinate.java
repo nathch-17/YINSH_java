@@ -4,28 +4,42 @@ package iut.sae;
 import enumeration.Direction;
 import enumeration.Mode;
 import exception.DifferentAxisException;
+import exception.InvalideParameterException;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import static enumeration.Direction.NO;
+import static enumeration.Direction.*;
 
 public abstract class Coordinate {
 
     public abstract Point to2DCoordinate();
 
-    public Coordinate toDir(Mode mode, Direction direction){
-        return switch (direction) {
-            case NO -> NO(mode);
-            case N  -> N(mode);
-            case NE -> NE(mode);
-            case E  -> E(mode);
-            case SE -> SE(mode);
-            case S  -> S(mode);
-            case SO -> SO(mode);
-            case O  -> O(mode);
-        };
+    public Coordinate toDir(Mode mode, Direction direction) {
+        if (mode.equals(Mode.FLAT)) {
+            return switch (direction) {
+                case NO -> NO(mode);
+                case N  -> N(mode);
+                case NE -> NE(mode);
+                case SE -> SE(mode);
+                case S  -> S(mode);
+                case SO -> SO(mode);
+                case E, O -> throw new InvalideParameterException(
+                        "La direction " + direction + " n'est pas acceptée en mode FLAT");
+            };
+        } else {
+            return switch (direction) {
+                case NO -> NO(mode);
+                case NE -> NE(mode);
+                case E  -> E(mode);
+                case SE -> SE(mode);
+                case SO -> SO(mode);
+                case O  -> O(mode);
+                case N, S -> throw new InvalideParameterException(
+                        "La direction " + direction + " n'est pas acceptée en mode POINTY");
+            };
+        }
     }
 
     public List<Coordinate> getNeighbors(Mode mode){
@@ -82,4 +96,6 @@ public abstract class Coordinate {
     public abstract Coordinate S(Mode mode);
     public abstract Coordinate SO(Mode mode);
     public abstract Coordinate SE(Mode mode);
+
+
 }

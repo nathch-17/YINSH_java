@@ -21,7 +21,7 @@ public class Model {
 
     public Set<Coordinate> movesFrom(Coordinate from) { // 1
         Set<Coordinate> possibleMoves = new HashSet<>();
-        return currentState.availableMoves(from) ;
+        return currentState.availableMoves(from);
     }
 
     public void moveRing(Coordinate from , Coordinate to) {// 2

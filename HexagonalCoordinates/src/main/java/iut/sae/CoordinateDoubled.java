@@ -4,6 +4,7 @@ import enumeration.Mode;
 import exception.InvalideParameterException;
 
 import java.awt.*;
+import java.util.*;
 
 public class CoordinateDoubled extends Coordinate{
     private int y;
@@ -12,6 +13,14 @@ public class CoordinateDoubled extends Coordinate{
     public CoordinateDoubled(int x, int y) {
         this.x = x;
         this.y = y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 
     @Override
@@ -62,5 +71,17 @@ public class CoordinateDoubled extends Coordinate{
     @Override
     public Coordinate SE(Mode mode) {
         return (mode.equals(Mode.FLAT))?new CoordinateDoubled(x,y+2):new CoordinateDoubled(x+1,y+1);
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        CoordinateDoubled that = (CoordinateDoubled) object;
+        return x == that.x && y == that.y;
+    }
+
+    public int hashCode() {
+        return Objects.hash(x,y);
     }
 }
