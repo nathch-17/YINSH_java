@@ -36,6 +36,7 @@ public class CoordinateDoubled extends Coordinate {
 
     @Override
     public Coordinate NO(Mode mode) {
+        if (mode.equals(Mode.FLAT)) return new CoordinateDoubled(x, y - 2);
         return new CoordinateDoubled(x - 1, y - 1);
     }
 
@@ -60,14 +61,14 @@ public class CoordinateDoubled extends Coordinate {
     public Coordinate N(Mode mode) {
         if (mode.equals(Mode.POINTY))
             throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
-        return new CoordinateDoubled(x - 2, y);
+        return new CoordinateDoubled(x - 1, y - 1);
     }
 
     @Override
     public Coordinate S(Mode mode) {
         if (mode.equals(Mode.POINTY))
             throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
-        return new CoordinateDoubled(x + 2, y);
+        return new CoordinateDoubled(x + 1, y + 1);
     }
 
     @Override
@@ -77,6 +78,7 @@ public class CoordinateDoubled extends Coordinate {
 
     @Override
     public Coordinate SE(Mode mode) {
+        if (mode.equals(Mode.FLAT)) return new CoordinateDoubled(x, y + 2);
         return new CoordinateDoubled(x + 1, y + 1);
     }
 
