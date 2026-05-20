@@ -7,7 +7,9 @@ import iut.sae.CoordinateCube;
 import iut.sae.Point;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+
 
 
 public class CoordinateCubeTest {
@@ -31,24 +33,24 @@ public class CoordinateCubeTest {
     public void testTo2DCoordinate(){
         Coordinate co = new CoordinateCube(4,-5,1);
         Point po = co.to2DCoordinate();
-        assertEquals(po.x(),0);
-        assertEquals(po.y(),12);
+        assertEquals(0, po.x());
+        assertEquals(12, po.y());
     }
 
     @Test
     public void testTo2DCoordinateOrigine(){
         Coordinate co = new CoordinateCube(0,0,0);
         Point po = co.to2DCoordinate();
-        assertEquals(po.x(),5);
-        assertEquals(po.y(),9);
+        assertEquals(5, po.x());
+        assertEquals(9, po.y());
     }
 
     @Test
     public void testTo2DCoordinateCoNegative(){
         Coordinate co = new CoordinateCube(-1,5,-4);
         Point po = co.to2DCoordinate();
-        assertEquals(po.x(),10);
-        assertEquals(po.y(),12);
+        assertEquals(10, po.x());
+        assertEquals(12, po.y());
     }
 
     /*NO*/
@@ -56,16 +58,16 @@ public class CoordinateCubeTest {
     public void testNOModeFlat(){
         Coordinate co = new CoordinateCube(-1,5,-4);
         CoordinateCube newCo = (CoordinateCube) co.NO(Mode.FLAT);
-        assertEquals(newCo.getQ(),-2);
-        assertEquals(newCo.getR(),5);
-        assertEquals(newCo.getS(),-3);
+        assertEquals(-2, newCo.getQ());
+        assertEquals(5, newCo.getR());
+        assertEquals(-3, newCo.getS());
     }
     @Test
     public void testNOModePointy(){
         Coordinate co = new CoordinateCube(-1,5,-4);
         CoordinateCube newCo = (CoordinateCube) co.NO(Mode.POINTY);
-        assertEquals(newCo.getQ(),-1);
-        assertEquals(newCo.getR(),4);
+        assertEquals(-1, newCo.getQ());
+        assertEquals(4, newCo.getR());
         assertEquals(newCo.getS(),-3);
     }
 
@@ -126,9 +128,9 @@ public class CoordinateCubeTest {
     public void testNModeFlat(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.N(Mode.FLAT);
-        assertEquals(newCo.getQ(),1);
-        assertEquals(newCo.getR(),-1);
-        assertEquals(newCo.getS(),0);
+        assertEquals(1, newCo.getQ());
+        assertEquals(-1, newCo.getR());
+        assertEquals(0, newCo.getS());
     }
     @Test
     public void testNModePointy(){
@@ -143,9 +145,9 @@ public class CoordinateCubeTest {
     public void testSModeFlat(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.S(Mode.FLAT);
-        assertEquals(newCo.getQ(),1);
-        assertEquals(newCo.getR(),1);
-        assertEquals(newCo.getS(),-2);
+        assertEquals(1, newCo.getQ());
+        assertEquals(1, newCo.getR());
+        assertEquals(-2, newCo.getS());
     }
     @Test
     public void testSModePointy(){
@@ -160,17 +162,17 @@ public class CoordinateCubeTest {
     public void testSOModeFlat(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.SO(Mode.FLAT);
-        assertEquals(newCo.getQ(),0);
-        assertEquals(newCo.getR(),1);
-        assertEquals(newCo.getS(),-1);
+        assertEquals(0, newCo.getQ());
+        assertEquals(1, newCo.getR());
+        assertEquals(-1, newCo.getS());
     }
     @Test
     public void testSOModePointy(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.SO(Mode.POINTY);
-        assertEquals(newCo.getQ(),0);
-        assertEquals(newCo.getR(),1);
-        assertEquals(newCo.getS(),-1);
+        assertEquals(0, newCo.getQ());
+        assertEquals(1, newCo.getR());
+        assertEquals(-1, newCo.getS());
     }
 
     /*SE*/
@@ -178,16 +180,16 @@ public class CoordinateCubeTest {
     public void testSEModeFlat(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.SE(Mode.FLAT);
-        assertEquals(newCo.getQ(),2);
-        assertEquals(newCo.getR(),0);
-        assertEquals(newCo.getS(),-2);
+        assertEquals(2, newCo.getQ());
+        assertEquals(0, newCo.getR());
+        assertEquals(-2, newCo.getS());
     }
     @Test
     public void testSEModePointy(){
         Coordinate co = new CoordinateCube(1,0,-1);
         CoordinateCube newCo = (CoordinateCube) co.SE(Mode.POINTY);
-        assertEquals(newCo.getQ(),1);
-        assertEquals(newCo.getR(),1);
-        assertEquals(newCo.getS(),-2);
+        assertEquals(1, newCo.getQ());
+        assertEquals(1, newCo.getR());
+        assertEquals(-2, newCo.getS());
     }
 }
