@@ -12,9 +12,12 @@ import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+<<<<<<< HEAD
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertThrows;
 import static org.testng.AssertJUnit.assertNotNull;
+=======
+>>>>>>> cd79cbfe5c70541136512f623361d9291d5c1a6f
 
 
 public class CoordinateDoubledTest {
