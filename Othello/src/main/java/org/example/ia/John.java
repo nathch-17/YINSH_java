@@ -1,12 +1,16 @@
 package org.example.ia;
 
+import enumeration.Direction;
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Action;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
 import org.example.model.state.IState;
+import org.example.model.state.State;
 import org.example.model.tokens.Pawn;
+import org.example.model.tokens.Token;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,7 +19,7 @@ import java.util.Set;
 
 public class John implements AI{
 
-    private static final int DEPTH        = 5;
+    private static final int DEPTH        = 4;
     private static final int WIN_SCORE    = 100_000;
     private static final int RING_SCORE   = 1_000;
     private static final int LINE4_SCORE  = 50;
@@ -30,7 +34,7 @@ public class John implements AI{
     // renvoie le meilleur coup
 
     @Override
-    public Action chooseMove(IState state) {
+    public Action chooseMove(State state) {
         Node root = new Node(state, null, null);
         Node best = minimax(root, DEPTH, Integer.MIN_VALUE, Integer.MAX_VALUE, true);
 
@@ -151,14 +155,47 @@ public class John implements AI{
 
     private int countLines4(IState state, Team team) {
         int count = 0;
-        Map<Coordinate, ?> board = state.board();
-        // Pour chaque pion de l'équipe, on vérifie si 4 sont alignés
-        for (Map.Entry<Coordinate, ?> entry : board.entrySet()) {
-            if (entry.getValue() instanceof Pawn p && p.getTeam() == team) {
-                // compter via availableMoves n'est pas dispo
-                // laisser à 0, à implémenter avec toDir
+
+        Mode mode = Mode.POINTY;
+        if (state instanceof State) {
+            mode = ((State) state).getMode();
+        }
+
+        Map<Coordinate, Token> board = state.board();
+
+        Direction[][] axes = {
+                { Direction.NO, Direction.SE },
+                { Direction.NE, Direction.SO },
+                { Direction.N,  Direction.S  }
+        };
+
+        for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
+
+            if (!(entry.getValue() instanceof Pawn p) || p.getTeam() != team) continue;
+
+            Coordinate coord = entry.getKey();
+
+            for (Direction[] axis : axes) {
+                Direction back    = axis[0];
+                Direction forward = axis[1];
+
+                Coordinate prev  = coord.toDir(mode, back);
+                Token      prevT = board.get(prev);
+                if (prevT instanceof Pawn pp && pp.getTeam() == team) continue;
+
+                int len = 1;
+                Coordinate cur = coord.toDir(mode, forward);
+                while (board.containsKey(cur)) {
+                    Token t = board.get(cur);
+                    if (!(t instanceof Pawn pt) || pt.getTeam() != team) break;
+                    len++;
+                    cur = cur.toDir(mode, forward);
+                }
+
+                if (len == 4) count++;
             }
         }
+
         return count;
     }
 
