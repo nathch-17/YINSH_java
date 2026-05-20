@@ -1,6 +1,6 @@
 package org.example.model.state;
 
-import org.example.model.Team
+import org.example.model.Team;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
