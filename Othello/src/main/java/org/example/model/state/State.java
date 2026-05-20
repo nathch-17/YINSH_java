@@ -37,7 +37,18 @@ public class State implements IState{
     }
 
     public Team winner(){
+
+        long whiteRings =
+                board.values().stream().filter( t -> t != null && t instanceof Ring && t.getTeam()==Team.WHITE).count();
+        long blackRings =
+                board.values().stream().filter(t -> t != null &&  t instanceof Ring && t.getTeam()==Team.BLACK).count();
+
+
+        if (5-whiteRings >= 3 ) return Team.WHITE;
+        if (5 - blackRings >= 3) return Team.BLACK;
+
         return null;
+
     }
 
     public boolean equals(Object o){
