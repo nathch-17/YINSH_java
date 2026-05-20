@@ -1,21 +1,8 @@
 package org.example.model.state;
 
-<<<<<<< HEAD
-import org.example.model.Team;
-import org.example.model.Team;
-import org.example.model.actions.Move;
-import org.example.model.actions.RemoveLine;
-import org.example.model.tokens.Token;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-
-=======
 import enumeration.Direction;
 import enumeration.Mode;
->>>>>>> Othello
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
 import org.example.model.Team;
