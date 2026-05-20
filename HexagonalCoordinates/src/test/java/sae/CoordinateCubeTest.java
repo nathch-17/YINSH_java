@@ -5,9 +5,13 @@ import exception.InvalideParameterException;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
 import iut.sae.Point;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 
 
 public class CoordinateCubeTest {
