@@ -1,6 +1,9 @@
 package org.example.model.state;
 
+import enumeration.Direction;
+import enumeration.Mode;
 import iut.sae.Coordinate;
+import iut.sae.CoordinateCube;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
 import org.example.model.tokens.Pawn;
@@ -36,7 +39,7 @@ public interface IState {
         }
 
         if (mode == Mode.FLAT){
-            directions = new Direction[]{Direction.NE,Direction.E,Direction.SE};
+            directions = new Direction[]{Direction.NE,Direction.E, Direction.SE};
         }else{
             directions = new Direction[]{Direction.N,Direction.NE,Direction.SE};
         }
