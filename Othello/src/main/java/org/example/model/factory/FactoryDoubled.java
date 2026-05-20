@@ -13,6 +13,11 @@ import org.example.model.tokens.Token;
 import java.util.*;
 
 public class FactoryDoubled implements IFactory{
+
+    /**
+     * methode de test en créant un grille deja commencer
+     * @return l'état de la nouvelle grille
+     */
     @Override
     public IState testState() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -50,6 +55,10 @@ public class FactoryDoubled implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.POINTY);
     }
 
+    /**
+     * Methode de test en créant une grille deja commencer avec une ligne pour les noirs
+     * @return l'état de la nouvelle grille
+     */
     @Override
     public IState stateForBlackLineTest() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -78,6 +87,7 @@ public class FactoryDoubled implements IFactory{
         board.put(new CoordinateDoubled(4,2), new Ring(Team.BLACK));
         board.put(new CoordinateDoubled(4,6), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,8), new Pawn(Team.BLACK));
+        board.put(new CoordinateDoubled(4,12), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,14), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,16), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,18), new Pawn(Team.BLACK));
@@ -108,6 +118,10 @@ public class FactoryDoubled implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.POINTY);
     }
 
+    /**
+     * Methode de test en créant une grille deja commencer avec une ligne pour les blancs
+     * @return l'état de la nouvelle grille
+     */
     @Override
     public IState stateForWhiteLineTest() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -168,6 +182,10 @@ public class FactoryDoubled implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.POINTY);
     }
 
+    /**
+     * methode créant un grille vide
+     * @return l'état de la nouvelle grille vide
+     */
     @Override
     public IState emptyState() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -181,9 +199,13 @@ public class FactoryDoubled implements IFactory{
             }
         }
 
-        return new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        return new State(board, Team.WHITE, new ArrayList<>(), Mode.POINTY);
     }
 
+    /**
+     * Methode de test en créant une grille deja commencer avec une ligne pour les noirs et une pour les blancs
+     * @return l'état de la nouvelle grille
+     */
     @Override
     public IState doubleLineStateTest() {
         Map<Coordinate, Token> board = new HashMap<>();

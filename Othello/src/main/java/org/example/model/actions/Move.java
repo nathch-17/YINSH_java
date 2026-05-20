@@ -7,6 +7,11 @@ public class Move extends Action {
     private Coordinate from ;
     private Coordinate to;
 
+    /**
+     * Constructeur d'un mouvement
+     * @param from coordonnées de départ
+     * @param to coordonnées d'arrivé
+     */
     public Move(Coordinate from , Coordinate to) {
         this.from = from ;
         this.to = to ;

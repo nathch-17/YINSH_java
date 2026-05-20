@@ -30,6 +30,10 @@ public class CoordinateCube extends Coordinate {
     }
 
 
+    /**
+     * Convertie des coordonnées 3D en 2D
+     * @return un point
+     */
     @Override
     public Point to2DCoordinate() {
         int col = getQ()-getS()+9;

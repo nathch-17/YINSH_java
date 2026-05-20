@@ -8,6 +8,9 @@ public class Pawn extends Token {
         super(color);
     }
 
+    /**
+     * change la team d'un pions
+     */
     public void changeTeam(){
         if (team == Team.BLACK) {
             this.team = Team.WHITE;
@@ -16,6 +19,10 @@ public class Pawn extends Token {
         }
     }
 
+    /**
+     * Obtenir une représentation visuelle d'un pion
+     * @return un texte
+     */
     @Override
     public String charRepr() {
         if (team == Team.BLACK) {
@@ -25,6 +32,10 @@ public class Pawn extends Token {
         }
     }
 
+    /**
+     * Duplique un pion
+     * @return une piece du jeu
+     */
     @Override
     public Token clone() {
         return new Pawn(team);

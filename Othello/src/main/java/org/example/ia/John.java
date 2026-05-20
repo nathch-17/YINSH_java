@@ -27,12 +27,20 @@ public class John implements AI{
 
     private final Team iaTeam;
 
+    /**
+     * définir le team du bot
+     * @param iaTeam nom de la team du bot
+     */
     public John(Team iaTeam) {
         this.iaTeam = iaTeam;
     }
 
-    // renvoie le meilleur coup
 
+    /**
+     * Renvoie le meilleur coup
+     * @param state état actuel de la grille
+     * @return le mouvement choisi
+     */
     @Override
     public Action chooseMove(State state) {
         Node root = new Node(state, null, null);
@@ -45,7 +53,15 @@ public class John implements AI{
         return cursor.getAction();
     }
 
-    // minimax
+    /**
+     * methode minmax de recherche
+     * @param node noeud
+     * @param depth profondeur
+     * @param alpha alpha
+     * @param beta beta
+     * @param isMax maximum
+     * @return le meilleur nœud
+     */
     private Node minimax(Node node, int depth, int alpha, int beta, boolean isMax) {
         IState state = node.getState();
 
@@ -78,7 +94,12 @@ public class John implements AI{
         return bestNode != null ? bestNode : children.get(0);
     }
 
-    // Géné des noeuds fils
+    /**
+     * Génération de l'arbre de recherche
+     * @param parent parent
+     * @param currentTeam nom de la team
+     * @return liste de nœud
+     */
     private List<Node> generateChildren(Node parent, Team currentTeam) {
         IState state    = parent.getState();
         List<Node> children = new ArrayList<>();
@@ -115,7 +136,11 @@ public class John implements AI{
         return children;
     }
 
-    // evaluation heuristique
+    /**
+     * Évaluation heuristique
+     * @param state état actuel de la grille de jeu
+     * @return score
+     */
     private int evaluate(IState state) {
         Team winner = state.winner();
         if (winner == iaTeam)        return  WIN_SCORE;
@@ -138,11 +163,23 @@ public class John implements AI{
         return score;
     }
 
+    /**
+     * Compte les anneaux
+     * @param state état actuel de la grille de jeu
+     * @param team nom de la team
+     * @return nombre d'anneaux
+     */
     private int countRings(IState state, Team team) {
         List<Coordinate> rings = state.rings().get(team);
         return rings == null ? 0 : rings.size();
     }
 
+    /**
+     * Compte les mouvements
+     * @param state état actuel de la grille de jeu
+     * @param team nom de la team
+     * @return nombre de mouvements
+     */
     private int countMoves(IState state, Team team) {
         List<Coordinate> rings = state.rings().get(team);
         if (rings == null) return 0;
@@ -153,6 +190,12 @@ public class John implements AI{
         return total;
     }
 
+    /**
+     * Regarde les lignes de 4 présente
+     * @param state état actuel de la grille de jeu
+     * @param team nom de la team
+     * @return nombre de lignes
+     */
     private int countLines4(IState state, Team team) {
         int count = 0;
 
@@ -199,6 +242,11 @@ public class John implements AI{
         return count;
     }
 
+    /**
+     * Est désiner
+     * @param state état actuel de la grille de jeu
+     * @return vrai ou faux
+     */
     private boolean isDrawn(IState state) {
         Team turn = state.turn();
         List<Coordinate> rings = state.rings().get(turn);

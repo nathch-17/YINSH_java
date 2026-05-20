@@ -10,6 +10,12 @@ public class Node {
     private final Node   parent;
     private final Action action;
 
+    /**
+     * Constructeur d'un nœud
+     * @param state état actuel de la grille de jeu
+     * @param parent noeud parent
+     * @param action action a tester
+     */
     public Node(IState state, Node parent, Action action) {
         this.state  = state;
         this.parent = parent;

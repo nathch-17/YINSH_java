@@ -16,6 +16,12 @@ public abstract class Coordinate {
 
     public abstract Point to2DCoordinate();
 
+    /**
+     * Direction donnée renvoie vers la methode de déplacement
+     * @param mode mode flat ou pointy
+     * @param direction une direction
+     * @return coordonnées
+     */
     public Coordinate toDir(Mode mode, Direction direction) {
         if (mode.equals(Mode.FLAT)) {
             return switch (direction) {
@@ -42,6 +48,11 @@ public abstract class Coordinate {
         }
     }
 
+    /**
+     * Obtenir les voisins d'une case de la grille
+     * @param mode mode flat ou pointy
+     * @return liste de coordonnées
+     */
     public List<Coordinate> getNeighbors(Mode mode){
         List<Coordinate> neighbors = new ArrayList<>();
         if(mode.equals(Mode.FLAT)){
@@ -60,8 +71,15 @@ public abstract class Coordinate {
             neighbors.add(this.toDir(mode,Direction.SE));
         }
         return neighbors;
-    }//revoir possibilité de simplifié le code
+    }
 
+    /**
+     * Liste des coordonnées séparant la piece du point d'arrivée
+     * @param mode mode flat ou pointy
+     * @param to coordonnées d'arrivée
+     * @return liste de coordonnées
+     * @throws DifferentAxisException exception
+     */
     public List<Coordinate> between(Mode mode, Coordinate to) throws DifferentAxisException {
 
         List<Direction> directions = (mode == Mode.FLAT)
