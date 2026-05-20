@@ -65,5 +65,10 @@ public class Model {
         return currentState;
     }
 
+    @Override
+    public Model clone(){
+        return new Model(this.currentState);
+    }
+
 
 }
