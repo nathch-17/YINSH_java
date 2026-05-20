@@ -15,13 +15,12 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.InvalidParameterException;
 import java.util.*;
 
-import static java.lang.ScopedValue.newInstance;
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
     private List<Set<Coordinate>> lines;
-    private Mode mode;
+    public Mode mode;
     private static final List<Direction> AXES_POINTY = List.of(
             Direction.E,Direction.NE,Direction.SE
     );
@@ -38,6 +37,7 @@ public class State implements IState{
     public boolean isInFiled(Coordinate c){
         return board.containsKey(c);
     }
+
 
     @Override
     public Team winner(){
@@ -287,6 +287,7 @@ public class State implements IState{
     }
 
 
-
-
+    public Mode getMode() {
+        return mode;
+    }
 }
