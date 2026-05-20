@@ -11,8 +11,11 @@ import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
+import java.lang.reflect.InvocationTargetException;
 import java.security.InvalidParameterException;
 import java.util.*;
+
+import static java.lang.ScopedValue.newInstance;
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
@@ -52,6 +55,49 @@ public class State implements IState{
         if (5 - blackRings >= 3) return Team.BLACK;
 
         return null;
+    }
+
+    @Override
+    public IState removeToken(Coordinate c) {
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+        newBoard.remove(c);
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
+        return new State(newBoard, turn, newLines, mode);
+    }
+
+
+
+    @Override
+    public IState toggleToken(Coordinate position, Team team, Class<?> token) {
+
+        Token newToken;
+        try {
+
+          newToken =  (Token)token.getConstructors()[0].newInstance(team);
+
+        } catch (InstantiationException e) {
+            throw new RuntimeException(e);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        } catch (InvocationTargetException e) {
+            throw new RuntimeException(e);
+        }
+
+        Map<Coordinate, Token> newBoard = new HashMap<>(board);
+
+        Token existing = newBoard.get(position);
+
+        if(existing != null
+            &&(existing.getClass() == newToken.getClass())
+            &&(existing.getTeam() == newToken.getTeam())){
+            newBoard.remove(position);
+        } else{
+            newBoard.put(position,newToken);
+        }
+
+        return new State(newBoard,turn,lines,mode);
+
+
     }
 
     public boolean equals(Object o){
@@ -239,6 +285,8 @@ public class State implements IState{
         return new State(newBoard, turn, newLines,mode);
 
     }
+
+
 
 
 }
