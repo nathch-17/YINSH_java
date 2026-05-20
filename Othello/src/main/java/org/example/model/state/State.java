@@ -187,6 +187,17 @@ public class State implements IState{
     }
 
     @Override
+    public List<Coordinate> pawns(Team team) {
+        List<Coordinate> result = new ArrayList<>();
+        for(Map.Entry<Coordinate, Token> entry : board.entrySet()){
+            if(entry.getValue() instanceof Pawn p && p.getTeam() == team){
+                result.add(entry.getKey());
+            }
+        }
+        return result;
+    }
+
+    @Override
     public IState removeLine(RemoveLine removeLine){
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
 
