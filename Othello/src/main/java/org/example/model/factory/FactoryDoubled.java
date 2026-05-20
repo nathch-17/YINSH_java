@@ -87,6 +87,7 @@ public class FactoryDoubled implements IFactory{
         board.put(new CoordinateDoubled(4,2), new Ring(Team.BLACK));
         board.put(new CoordinateDoubled(4,6), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,8), new Pawn(Team.BLACK));
+        board.put(new CoordinateDoubled(4,12), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,14), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,16), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,18), new Pawn(Team.BLACK));
@@ -198,7 +199,7 @@ public class FactoryDoubled implements IFactory{
             }
         }
 
-        return new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        return new State(board, Team.WHITE, new ArrayList<>(), Mode.POINTY);
     }
 
     /**
@@ -222,13 +223,13 @@ public class FactoryDoubled implements IFactory{
         board.put(new CoordinateDoubled(2,16), new Ring(Team.WHITE));
         board.put(new CoordinateDoubled(3,5), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(3,7), new Pawn(Team.BLACK));
-        board.put(new CoordinateDoubled(3,9), new Pawn(Team.WHITE));
+        board.put(new CoordinateDoubled(3,9), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(3,11), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(3,13), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,2), new Ring(Team.BLACK));
         board.put(new CoordinateDoubled(4,6), new Pawn(Team.WHITE));
         board.put(new CoordinateDoubled(4,8), new Pawn(Team.WHITE));
-        board.put(new CoordinateDoubled(4,10), new Pawn(Team.BLACK));
+        board.put(new CoordinateDoubled(4,10), new Pawn(Team.WHITE));
         board.put(new CoordinateDoubled(4,12), new Pawn(Team.WHITE));
         board.put(new CoordinateDoubled(4,14), new Pawn(Team.WHITE));
         board.put(new CoordinateDoubled(5,11), new Ring(Team.BLACK));
