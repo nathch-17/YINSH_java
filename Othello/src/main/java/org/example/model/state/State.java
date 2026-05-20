@@ -15,8 +15,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.InvalidParameterException;
 import java.util.*;
 
-import static java.lang.ScopedValue.newInstance;
-
 public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
