@@ -6,13 +6,17 @@ import exception.DifferentAxisException;
 import exception.InvalideParameterException;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
-import org.junit.Test;
+
 
 import java.util.List;
 
 import static enumeration.Direction.NO;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
 
+import static org.testng.Assert.*;
+import static org.testng.AssertJUnit.assertNotNull;
 
 
 public class CoordinateTest {
