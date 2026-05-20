@@ -27,6 +27,10 @@ public interface IState {
 
     Team turn();
 
+    List<Coordinate> pawns(Team team);
+
+    Team winner();
+
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat
         Coordinate first = board.keySet().iterator().next();
@@ -39,7 +43,7 @@ public interface IState {
         }
 
         if (mode == Mode.FLAT){
-            directions = new Direction[]{Direction.NE,Direction.E,Direction.SE};
+            directions = new Direction[]{Direction.NE,Direction.E, Direction.SE};
         }else{
             directions = new Direction[]{Direction.N,Direction.NE,Direction.SE};
         }
@@ -80,6 +84,4 @@ public interface IState {
         }
         return listeDepart;
     }
-
-
 }
