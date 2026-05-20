@@ -1,9 +1,6 @@
 package org.example.model.actions;
 
-<<<<<<< HEAD
 
-=======
->>>>>>> Othello
 import iut.sae.Coordinate;
 
 public class Move extends Action {

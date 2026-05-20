@@ -1,8 +1,6 @@
 package org.example.model.factory;
 
-<<<<<<< HEAD
-public class IFactory {
-=======
+
 import org.example.model.state.IState;
 
 public interface IFactory {
@@ -17,6 +15,4 @@ public interface IFactory {
 
     public IState doubleLineStateTest();
 
-
->>>>>>> Othello
 }

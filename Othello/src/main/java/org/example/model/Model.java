@@ -49,11 +49,11 @@ public class Model {
     }
 
     public List<Coordinate> getRings(Team team) {// 8
-        return currentState.rings(team);
+        return currentState.rings().get(team);
     }
 
     public List<Coordinate> getPawn(Team team) {// 9
-        return currentState.pawn(team);
+        return currentState.pawns(team);
     }
 
     public Team getTurn() {// 10

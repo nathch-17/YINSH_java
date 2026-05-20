@@ -1,8 +1,6 @@
 package org.example.model.factory;
 
-<<<<<<< HEAD
-public class FactoryCube {
-=======
+
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
 import iut.sae.CoordinateDoubled;
@@ -49,5 +47,4 @@ public class FactoryCube implements IFactory{
     public IState doubleLineStateTest() {
         return null;
     }
->>>>>>> Othello
 }

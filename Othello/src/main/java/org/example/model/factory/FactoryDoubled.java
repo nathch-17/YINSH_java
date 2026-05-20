@@ -1,8 +1,5 @@
 package org.example.model.factory;
 
-<<<<<<< HEAD
-public class FactoryDoubled {
-=======
 import iut.sae.Coordinate;
 import iut.sae.CoordinateDoubled;
 import org.example.model.Team;
@@ -48,5 +45,5 @@ public class FactoryDoubled implements IFactory{
     public IState doubleLineStateTest() {
         return null;
     }
->>>>>>> Othello
+
 }

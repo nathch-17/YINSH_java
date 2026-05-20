@@ -1,9 +1,6 @@
 package org.example.model.state;
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-public class State {
-=======
+import org.example.model.Team
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
@@ -13,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-=======
+
 import iut.sae.Coordinate;
 import org.example.model.Team;
 import org.example.model.actions.Move;
@@ -22,7 +19,7 @@ import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
 import java.util.*;
->>>>>>> Othello
+
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
@@ -73,19 +70,11 @@ public class State implements IState{
 
     @Override
     public Map<Coordinate, Token> board() {
-<<<<<<< HEAD
-        return Map.of();
-=======
         return board;
->>>>>>> Othello
     }
 
     @Override
     public Map<Team, List<Coordinate>> rings() {
-<<<<<<< HEAD
-        return Map.of();
-=======
-
         Map<Team, List<Coordinate>> result = new HashMap<>();
         result.put(Team.BLACK, new ArrayList<>());
         result.put(Team.WHITE, new ArrayList<>());
@@ -95,26 +84,17 @@ public class State implements IState{
             }
         }
         return result;
->>>>>>> Othello
+
     }
 
     @Override
     public List<Set<Coordinate>> lines() {
-<<<<<<< HEAD
-        return List.of();
-=======
         return lines;
->>>>>>> Othello
+
     }
 
     @Override
     public Team turn() {
-<<<<<<< HEAD
-        return null;
-    }
->>>>>>> Enzo
-=======
         return turn;
     }
->>>>>>> Othello
 }
