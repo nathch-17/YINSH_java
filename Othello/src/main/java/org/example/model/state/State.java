@@ -2,6 +2,7 @@ package org.example.model.state;
 
 import enumeration.Direction;
 import enumeration.Mode;
+import exception.InvalideParameterException;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateCube;
 import org.example.model.Team;
@@ -12,8 +13,8 @@ import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
 import java.lang.reflect.InvocationTargetException;
-import java.security.InvalidParameterException;
 import java.util.*;
+
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
@@ -58,7 +59,7 @@ public class State implements IState{
     @Override
     public IState removeToken(Coordinate c) {
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
-        newBoard.put(c,null);
+        newBoard.replace(c,null);
         List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
         return new State(newBoard, turn, newLines, mode);
     }
@@ -155,11 +156,14 @@ public class State implements IState{
 
 
         newBoard.put(to, ring.clone());
-        Team nextTurn;
-        if (turn == Team.WHITE) nextTurn = Team.BLACK;
-        else nextTurn = Team.WHITE;
-
         List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
+
+        Team nextTurn;
+        if (newLines.isEmpty()) {
+            nextTurn = (turn == Team.WHITE) ? Team.BLACK : Team.WHITE;
+        } else {
+            nextTurn = turn;
+        }
 
         return new State(newBoard, nextTurn, newLines, mode);
 
@@ -194,8 +198,8 @@ public class State implements IState{
                 }
 
 
-            } catch (InvalidParameterException e) {
-                continue; // incompatble abec le mode
+            } catch (InvalideParameterException e) {
+                continue;
             }
         }
         return result;
@@ -245,10 +249,6 @@ public class State implements IState{
     @Override
     public IState removeLine(RemoveLine removeLine){
 
-        if(lines.isEmpty()){
-            throw new RuntimeException("Aucune ligne à supprimer");
-        }
-
         if(removeLine.getLine().size() != 5){
             throw new RuntimeException("La ligne doit contenir exactement 5 cases");
         }
@@ -288,7 +288,7 @@ public class State implements IState{
 
     }
 
-    public Mode getMode() {
-        return mode;
-    }
+
+
+
 }

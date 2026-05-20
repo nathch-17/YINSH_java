@@ -20,4 +20,6 @@ public class Ring extends Token{
     public Token clone() {
         return new Ring(team);
     }
+
+
 }
