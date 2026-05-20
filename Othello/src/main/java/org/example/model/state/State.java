@@ -36,6 +36,7 @@ public class State implements IState{
         return board.containsKey(c);
     }
 
+    @Override
     public Team winner(){
         int whiteRings = 0;
         int blackRings = 0;
