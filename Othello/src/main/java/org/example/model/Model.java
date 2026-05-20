@@ -1,6 +1,8 @@
 package org.example.model;
 
 import iut.sae.Coordinate;
+import org.example.model.actions.Move;
+import org.example.model.actions.RemoveLine;
 import org.example.model.state.IState;
 import org.example.model.tokens.Token;
 
@@ -23,7 +25,7 @@ public class Model {
     }
 
     public void moveRing(Coordinate from , Coordinate to) {// 2
-        currentState = currentState.move(from , to) ;
+        currentState = currentState.move(new Move(from , to)) ;
     }
 
     public List<Set<Coordinate>> getPawnsLines() {// 3
@@ -31,7 +33,7 @@ public class Model {
     }
 
     public void removeLine(Set<Coordinate> line, Coordinate ring) {// 4
-        currentState =currentState.removeLine(line , ring) ;
+        currentState =currentState.removeLine(new RemoveLine(line , ring)) ;
     }
 
     public Map<Coordinate, Token> getBoard() {// 5
