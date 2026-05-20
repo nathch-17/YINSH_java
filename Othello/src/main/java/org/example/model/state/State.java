@@ -15,8 +15,6 @@ import java.lang.reflect.InvocationTargetException;
 import java.security.InvalidParameterException;
 import java.util.*;
 
-import static java.lang.ScopedValue.newInstance;
-
 public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
@@ -246,6 +244,10 @@ public class State implements IState{
 
     @Override
     public IState removeLine(RemoveLine removeLine){
+
+        if(lines.isEmpty()){
+            throw new RuntimeException("Aucune ligne à supprimer");
+        }
 
         if(removeLine.getLine().size() != 5){
             throw new RuntimeException("La ligne doit contenir exactement 5 cases");
