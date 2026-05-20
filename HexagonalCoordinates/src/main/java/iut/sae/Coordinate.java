@@ -16,6 +16,12 @@ public abstract class Coordinate {
 
     public abstract Point to2DCoordinate();
 
+    /**
+     * pour une direction donnée renvoir vers la methode de deplacement
+     * @param mode
+     * @param direction
+     * @return
+     */
     public Coordinate toDir(Mode mode, Direction direction) {
         if (mode.equals(Mode.FLAT)) {
             return switch (direction) {
@@ -42,6 +48,11 @@ public abstract class Coordinate {
         }
     }
 
+    /**
+     * obtenir les voisin d'une case de la grille
+     * @param mode
+     * @return
+     */
     public List<Coordinate> getNeighbors(Mode mode){
         List<Coordinate> neighbors = new ArrayList<>();
         if(mode.equals(Mode.FLAT)){
@@ -60,8 +71,15 @@ public abstract class Coordinate {
             neighbors.add(this.toDir(mode,Direction.SE));
         }
         return neighbors;
-    }//revoir possibilité de simplifié le code
+    }
 
+    /**
+     * liste des coordonnées séparant la piece du point d'arrivé
+     * @param mode
+     * @param to
+     * @return
+     * @throws DifferentAxisException
+     */
     public List<Coordinate> between(Mode mode, Coordinate to) throws DifferentAxisException {
 
         List<Direction> directions = (mode == Mode.FLAT)

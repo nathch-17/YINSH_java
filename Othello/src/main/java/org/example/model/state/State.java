@@ -28,6 +28,14 @@ public class State implements IState{
     private static final List<Direction> AXES_FLAT = List.of(
             Direction.N,Direction.NE,Direction.SE
     );
+
+    /**
+     * constructeur d'un état d'un grille
+     * @param board
+     * @param turn
+     * @param lines
+     * @param mode
+     */
     public State(Map<Coordinate, Token> board, Team turn, List<Set<Coordinate>> lines,Mode mode){
         this.board = board;
         this.turn = turn;
@@ -39,6 +47,10 @@ public class State implements IState{
         return board.containsKey(c);
     }
 
+    /**
+     * verif si une équipe a gagné et si oui renvoir l'équipe gagnante
+     * @return
+     */
     @Override
     public Team winner(){
         int whiteRings = 0;
@@ -57,6 +69,11 @@ public class State implements IState{
         return null;
     }
 
+    /**
+     * suprimer une piece du jeu a des coordonnées données
+     * @param c
+     * @return
+     */
     @Override
     public IState removeToken(Coordinate c) {
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
@@ -65,8 +82,13 @@ public class State implements IState{
         return new State(newBoard, turn, newLines, mode);
     }
 
-
-
+    /**
+     * Prendre d'un piece du jeu
+     * @param position
+     * @param team
+     * @param token
+     * @return
+     */
     @Override
     public IState toggleToken(Coordinate position, Team team, Class<?> token) {
 
@@ -100,6 +122,11 @@ public class State implements IState{
 
     }
 
+    /**
+     * permet de comparé deux grille pour voir si elles sont égales
+     * @param o
+     * @return
+     */
     public boolean equals(Object o){
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
@@ -113,6 +140,11 @@ public class State implements IState{
         return Objects.hash(board, turn, lines);
     }
 
+    /**
+     * déplacé une piece
+     * @param move
+     * @return
+     */
     @Override
     public IState move(Move move) {
         Coordinate from = move.getFrom();
@@ -171,7 +203,11 @@ public class State implements IState{
 
     }
 
-
+    /**
+     * obtenir les position posible pour une piece a déplacé
+     * @param from
+     * @return
+     */
     @Override
     public Set<Coordinate> availableMoves(Coordinate from) {
         Set<Coordinate> result = new HashSet<>();
@@ -206,11 +242,19 @@ public class State implements IState{
         return result;
     }
 
+    /**
+     * obtenir la grille
+     * @return
+     */
     @Override
     public Map<Coordinate, Token> board() {
         return board;
     }
 
+    /**
+     * liste des rings sur la grille
+     * @return
+     */
     @Override
     public Map<Team, List<Coordinate>> rings() {
 
@@ -225,17 +269,29 @@ public class State implements IState{
         return result;
     }
 
-
+    /**
+     * liste des lignes sur la grille
+     * @return
+     */
     @Override
     public List<Set<Coordinate>> lines() {
         return lines;
     }
 
+    /**
+     * obtenir le nom de l'équipe qui joue actuellement
+     * @return
+     */
     @Override
     public Team turn() {
         return turn;
     }
 
+    /**
+     * obtenir la liste des coordonnées des pions sur la grille
+     * @param team
+     * @return
+     */
     @Override
     public List<Coordinate> pawns(Team team) {
         List<Coordinate> result = new ArrayList<>();
@@ -247,6 +303,11 @@ public class State implements IState{
         return result;
     }
 
+    /**
+     * suprime une ligne
+     * @param removeLine
+     * @return
+     */
     @Override
     public IState removeLine(RemoveLine removeLine){
 
@@ -289,6 +350,10 @@ public class State implements IState{
 
     }
 
+    /**
+     * obtenir le mode de plateau pointy ou flat
+     * @return
+     */
     public Mode getMode() {
         return this.mode;
     }

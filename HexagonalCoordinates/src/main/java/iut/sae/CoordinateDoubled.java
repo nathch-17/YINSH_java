@@ -25,6 +25,10 @@ public class CoordinateDoubled extends Coordinate {
         return y;
     }
 
+    /**
+     * convertie des coordonnées 3D en 2D
+     * @return
+     */
     @Override
     public Point to2DCoordinate() {
         return new Point(x,y);

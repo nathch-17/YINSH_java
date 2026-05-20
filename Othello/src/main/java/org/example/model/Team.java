@@ -15,6 +15,10 @@ public enum Team {
         return this.color;
     }
 
+    /**
+     * switch de team
+     * @return
+     */
     public Team other() {
         if (this == BLACK) {
             return WHITE;

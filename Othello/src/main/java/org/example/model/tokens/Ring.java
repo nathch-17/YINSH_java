@@ -7,6 +7,10 @@ public class Ring extends Token{
         super(color);
     }
 
+    /**
+     * obtenir une représentation visuelle d'un anneau
+     * @return
+     */
     @Override
     public String charRepr() {
         if (team == Team.BLACK) {
@@ -16,6 +20,10 @@ public class Ring extends Token{
         }
     }
 
+    /**
+     * dupliqué un anneau
+     * @return
+     */
     @Override
     public Token clone() {
         return new Ring(team);

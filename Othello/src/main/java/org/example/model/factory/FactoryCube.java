@@ -14,6 +14,10 @@ import org.example.model.tokens.Token;
 import java.util.*;
 
 public class FactoryCube implements IFactory{
+    /**
+     * methode de test en créant un grille deja commancer
+     * @return
+     */
     @Override
     public IState testState() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -51,6 +55,10 @@ public class FactoryCube implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.FLAT);
     }
 
+    /**
+     * methode de test en créant un grille deja commancer avec une ligne pour les noirs
+     * @return
+     */
     @Override
     public IState stateForBlackLineTest() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -109,6 +117,10 @@ public class FactoryCube implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.FLAT);
     }
 
+    /**
+     * methode de test en créant un grille deja commancer avec une ligne pour les blancs
+     * @return
+     */
     @Override
     public IState stateForWhiteLineTest() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -169,6 +181,10 @@ public class FactoryCube implements IFactory{
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.FLAT);
     }
 
+    /**
+     * methode créant un grille vide
+     * @return
+     */
     @Override
     public IState emptyState() {
         Map<Coordinate, Token> board = new HashMap<>();
@@ -185,6 +201,10 @@ public class FactoryCube implements IFactory{
         return new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
     }
 
+    /**
+     * methode de test en créant un grille deja commancer avec une ligne pour les noirs et une pour les blancs
+     * @return
+     */
     @Override
     public IState doubleLineStateTest() {
         Map<Coordinate, Token> board = new HashMap<>();

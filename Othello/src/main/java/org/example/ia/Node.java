@@ -10,6 +10,12 @@ public class Node {
     private final Node   parent;
     private final Action action;
 
+    /**
+     * constructeur d'un noeud
+     * @param state
+     * @param parent
+     * @param action
+     */
     public Node(IState state, Node parent, Action action) {
         this.state  = state;
         this.parent = parent;
