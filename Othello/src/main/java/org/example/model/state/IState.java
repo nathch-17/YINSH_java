@@ -27,6 +27,8 @@ public interface IState {
 
     Team turn();
 
+    Team winner();
+
     List<Coordinate> pawns(Team team);
 
     Team winner();
@@ -49,9 +51,9 @@ public interface IState {
         }
 
         if (mode == Mode.FLAT){
-            directions = new Direction[]{Direction.NE,Direction.E, Direction.SE};
+            directions = new Direction[]{Direction.N,Direction.NE, Direction.SE};
         }else{
-            directions = new Direction[]{Direction.N,Direction.NE,Direction.SE};
+            directions = new Direction[]{Direction.NE,Direction.E,Direction.SE};
         }
         for(Coordinate c : board.keySet()){
             if (board.get(c) instanceof Pawn){
@@ -80,9 +82,6 @@ public interface IState {
                     if(valid){
                         listeDepart.add(line);
                     }
-
-
-
                 }
             }
 

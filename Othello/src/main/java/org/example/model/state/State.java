@@ -38,18 +38,20 @@ public class State implements IState{
 
     @Override
     public Team winner(){
+        int whiteRings = 0;
+        int blackRings = 0;
 
-        long whiteRings =
-                board.values().stream().filter( t -> t != null && t instanceof Ring && t.getTeam()==Team.WHITE).count();
-        long blackRings =
-                board.values().stream().filter(t -> t != null &&  t instanceof Ring && t.getTeam()==Team.BLACK).count();
+        for (Token t : board.values()) {
+            if (t instanceof Ring && t.getTeam() == Team.WHITE) whiteRings++;
+            if (t instanceof Ring && t.getTeam() == Team.BLACK) blackRings++;
+        }
 
+        if (whiteRings == 5 && blackRings == 5) return null;
 
-        if (5-whiteRings >= 3 ) return Team.WHITE;
+        if (5 - whiteRings >= 3) return Team.WHITE;
         if (5 - blackRings >= 3) return Team.BLACK;
 
         return null;
-
     }
 
     @Override
@@ -152,14 +154,12 @@ public class State implements IState{
                     } else {
                         if (!hasJumpedPawn) {
                             result.add(current);
+                            current = current.toDir(mode, dir);
+                        } else {
+                            result.add(current);
+                            break;
                         }
-                        current = current.toDir(mode, dir);
                     }
-
-
-                }
-                if (hasJumpedPawn && isInFiled(current)) {
-                    result.add(current);
                 }
 
 
@@ -213,14 +213,40 @@ public class State implements IState{
 
     @Override
     public IState removeLine(RemoveLine removeLine){
+
+        if(removeLine.getLine().size() != 5){
+            throw new RuntimeException("La ligne doit contenir exactement 5 cases");
+        }
+        if (!lines.contains(removeLine.getLine())) {
+            throw new RuntimeException("Cette ligne n'existe pas sur le plateau");
+        }
+
+        Team lineTeam = null;
+        for (Coordinate c : removeLine.getLine()) {
+            Token t = board.get(c);
+            if (!(t instanceof Pawn)) {
+                throw new RuntimeException("Une case de la ligne ne contient pas un pion");
+            }
+            if (lineTeam == null) {
+                lineTeam = t.getTeam();
+            } else if (t.getTeam() != lineTeam) {
+                throw new RuntimeException("Les pions ne sont pas tous de la même équipe");
+            }
+        }
+
+        Token ring = board.get(removeLine.getRing());
+        if (!(ring instanceof Ring) || ring.getTeam() != turn) {
+            throw new RuntimeException("La coordonnée ne contient pas un anneau du joueur courant");
+        }
+
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
 
         for(Coordinate c : removeLine.getLine()){//Retire les pions de la ligne
-            newBoard.remove(c);
+            newBoard.put(c, null);
 
         }
 
-        newBoard.remove(removeLine.getRing());//Retire l'anneau
+        newBoard.put(removeLine.getRing(), null);//Retire l'anneau
         List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
 
         return new State(newBoard, turn, newLines,mode);
