@@ -21,6 +21,7 @@ public class State implements IState{
     private Team turn;
     private List<Set<Coordinate>> lines;
     private Mode mode;
+
     private static final List<Direction> AXES_POINTY = List.of(
             Direction.E,Direction.NE,Direction.SE
     );
@@ -289,6 +290,6 @@ public class State implements IState{
     }
 
     public Mode getMode() {
-        return mode;
+        return this.mode;
     }
 }
