@@ -18,15 +18,11 @@ import java.util.*;
 import static org.example.CUI.afficherPlateau;
 import static org.example.util.InputControl.verifEntry;
 
-
-/**
- * Gère le mode de jeu PVP -> joueur contre joueur
- */
 public class PVP {
 
     /**
-     * Gère la phase de jeu, les tours et vérifie qui les actions effectuer sont autorisé
-     * Ce termine quand une des équipes à retiré 3 anneaux
+     * Gère la phase de jeu, les tours et vérifie qui les actions effectué sont autorisé
+     * Se termine quand une des équipes a retiré 3 anneaux
      */
     public static void start() {
         IFactory factory = new FactoryDoubled();
@@ -98,6 +94,8 @@ public class PVP {
     /**
      * Gère la phase de placement initiale des anneaux pour les deux équipes.
      * Chaque équipe doit placer 5 anneaux au début de la partie.
+     * @param model de depart
+     * @return le nouveau modèle du jeu apres placement
      */
     static public Model phasePlacement(Model model) {
         int anneauxMax = 5;

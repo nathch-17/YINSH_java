@@ -15,8 +15,8 @@ import java.util.*;
 
 public class FactoryCube implements IFactory{
     /**
-     * methode de test en créant un grille deja commancer
-     * @return
+     * methode de test en créant un grille deja commencer
+     * @return l'état de la nouvelle grille
      */
     @Override
     public IState testState() {
@@ -56,8 +56,8 @@ public class FactoryCube implements IFactory{
     }
 
     /**
-     * methode de test en créant un grille deja commancer avec une ligne pour les noirs
-     * @return
+     * Methode de test en créant une grille deja commencer avec une ligne pour les noirs
+     * @return l'état de la nouvelle grille
      */
     @Override
     public IState stateForBlackLineTest() {
@@ -118,8 +118,8 @@ public class FactoryCube implements IFactory{
     }
 
     /**
-     * methode de test en créant un grille deja commancer avec une ligne pour les blancs
-     * @return
+     * Methode de test en créant une grille deja commencer avec une ligne pour les blancs
+     * @return l'état de la nouvelle grille
      */
     @Override
     public IState stateForWhiteLineTest() {
@@ -183,7 +183,7 @@ public class FactoryCube implements IFactory{
 
     /**
      * methode créant un grille vide
-     * @return
+     * @return l'état de la nouvelle grille vide
      */
     @Override
     public IState emptyState() {
@@ -202,8 +202,8 @@ public class FactoryCube implements IFactory{
     }
 
     /**
-     * methode de test en créant un grille deja commancer avec une ligne pour les noirs et une pour les blancs
-     * @return
+     * Methode de test en créant une grille deja commencer avec une ligne pour les noirs et une pour les blancs
+     * @return l'état de la nouvelle grille
      */
     @Override
     public IState doubleLineStateTest() {

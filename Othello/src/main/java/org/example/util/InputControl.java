@@ -5,9 +5,9 @@ import java.util.Scanner;
 public class InputControl {
 
     /**
-     * envoie un message dans le terminal et recupère l'entrée de l'utilisateur pour vérifié si elle est bien un nombre
-     * @param message
-     * @return le nombre entré
+     * Envoie un message dans le terminal et récupère l'entrée de l'utilisateur pour vérifier si elle est bien un nombre
+     * @param message a affiché avant de récupérer l'entrée utilisateur
+     * @return le nombre d'entré par l'utilisateur
      */
     public static int verifEntry(String message){
         System.out.print(message);

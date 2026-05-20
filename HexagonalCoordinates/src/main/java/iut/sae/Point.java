@@ -2,8 +2,8 @@ package iut.sae;
 
 public record Point(int x, int y) {
     /**
-     * representation visuelle d'un point en x y
-     * @return
+     * Representation visuelle d'un point en x y
+     * @return un texte
      */
     @Override
     public String toString() {

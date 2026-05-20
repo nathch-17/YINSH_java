@@ -21,13 +21,11 @@ import java.util.*;
 import static org.example.CUI.afficherPlateau;
 import static org.example.util.InputControl.verifEntry;
 
-/**
- * Gère le mode de jeu PVE -> joueur contre robot
- */
+
 public class PVE {
     /**
-     * Gère la phase de jeu, les tours et vérifie qui les actions effectuer sont autorisé
-     * Ce termine quand le joueur à retiré 3 anneaux ou l'IA
+     * Gère la phase de jeu, les tours et vérifie qui les actions effectué sont autorisé
+     * Se termine quand le joueur a retiré 3 anneaux ou l'IA
      */
     public static void start() {
         IFactory factory = new FactoryDoubled();
@@ -128,6 +126,9 @@ public class PVE {
     /**
      * Gère la phase de placement initiale où l'Humain place les Blancs
      * et l'IA (John) place automatiquement les Noirs.
+     * @param model du jeu
+     * @param botJohn instance de l'IA
+     * @return le nouveau model après placement
      */
     static public Model phasePlacementIA(Model model, John botJohn) {
         int anneauxMax = 5;

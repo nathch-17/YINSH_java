@@ -35,9 +35,9 @@ public interface IState {
     IState toggleToken(Coordinate position, Team team, Class<?> token);
 
     /**
-     * obtenir les coordonnées sur lequelle ce trouve des pions
-     * @param board
-     * @return
+     * Obtenir les coordonnées sur le qu'elle se trouve des pions
+     * @param board liste des coordonnées et du token associé
+     * @return liste des coordonnées des pions
      */
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat

@@ -8,8 +8,8 @@ public class Ring extends Token{
     }
 
     /**
-     * obtenir une représentation visuelle d'un anneau
-     * @return
+     * Obtenir une représentation visuelle d'un anneau
+     * @return un texte
      */
     @Override
     public String charRepr() {
@@ -21,8 +21,8 @@ public class Ring extends Token{
     }
 
     /**
-     * dupliqué un anneau
-     * @return
+     * Dupliqué un anneau
+     * @return une piece du jeu
      */
     @Override
     public Token clone() {

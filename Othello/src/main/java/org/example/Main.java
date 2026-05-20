@@ -1,13 +1,11 @@
 package org.example;
 
-import java.util.Scanner;
-
 import static org.example.util.InputControl.verifEntry;
 
 public class Main {
     /**
-     * point de démarage du jeu
-     * @param args
+     * Point de démarage du jeu
+     * @param args arguments de démarage
      */
     public static void main(String[] args) {
         System.out.println("=================== BIENVENUE ! ===================");

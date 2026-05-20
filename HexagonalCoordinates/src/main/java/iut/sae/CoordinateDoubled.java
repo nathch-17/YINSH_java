@@ -26,8 +26,8 @@ public class CoordinateDoubled extends Coordinate {
     }
 
     /**
-     * convertie des coordonnées 3D en 2D
-     * @return
+     * Convertie des coordonnées 3D en 2D
+     * @return un point
      */
     @Override
     public Point to2DCoordinate() {

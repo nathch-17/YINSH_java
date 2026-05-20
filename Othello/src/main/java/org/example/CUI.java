@@ -13,7 +13,7 @@ import java.util.Map;
 public class CUI {
     /**
      * Affiche une version graphique de l'état actuelle de la grille de jeu
-     * @param model
+     * @param model du jeu
      */
     static void afficherPlateau(Model model) {
         Map<Coordinate, Token> board = model.getBoard();

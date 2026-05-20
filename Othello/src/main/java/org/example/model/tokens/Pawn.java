@@ -20,8 +20,8 @@ public class Pawn extends Token {
     }
 
     /**
-     * obtenir une représentation visuelle d'un pion
-     * @return
+     * Obtenir une représentation visuelle d'un pion
+     * @return un texte
      */
     @Override
     public String charRepr() {
@@ -33,8 +33,8 @@ public class Pawn extends Token {
     }
 
     /**
-     * dupliqué un pions
-     * @return
+     * Duplique un pion
+     * @return une piece du jeu
      */
     @Override
     public Token clone() {
