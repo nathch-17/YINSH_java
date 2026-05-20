@@ -3,6 +3,7 @@ package org.example.model.state;
 import enumeration.Direction;
 import enumeration.Mode;
 import iut.sae.Coordinate;
+import iut.sae.CoordinateCube;
 import org.example.model.Team;
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
@@ -10,17 +11,25 @@ import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 
+import java.security.InvalidParameterException;
 import java.util.*;
 
 public class State implements IState{
     private Map<Coordinate, Token> board;
     private Team turn;
     private List<Set<Coordinate>> lines;
-
-    public State(Map<Coordinate, Token> board, Team turn, List<Set<Coordinate>> lines){
+    private Mode mode;
+    private static final List<Direction> AXES_POINTY = List.of(
+            Direction.E,Direction.NE,Direction.SE
+    );
+    private static final List<Direction> AXES_FLAT = List.of(
+            Direction.N,Direction.NE,Direction.SE
+    );
+    public State(Map<Coordinate, Token> board, Team turn, List<Set<Coordinate>> lines,Mode mode){
         this.board = board;
         this.turn = turn;
         this.lines = lines;
+        this.mode = mode;
     }
 
     public boolean isInFiled(Coordinate c){
@@ -46,10 +55,29 @@ public class State implements IState{
 
     @Override
     public IState move(Move move) {
-
-
         Coordinate from = move.getFrom();
         Coordinate to = move.getTo();
+
+        if (!lines.isEmpty()) {
+            throw new RuntimeException("Il y a une ligne a supprimer avant de jouer");
+        }
+
+        if (!board.containsKey(from) || !board.containsKey(to)) {
+            throw new IndexOutOfBoundsException("Coordonnée hors du terrain");
+        }
+
+        Token token = board.get(from);
+        if (!(token instanceof Ring) || token.getTeam() != turn) {
+            throw new IllegalArgumentException("La case de départ ne contient pas un anneau du joueur courant");
+
+        }
+
+
+
+        if (!availableMoves(from).contains(to)) {
+            throw new IllegalArgumentException("La case d'arrivée n'est pas atteignable");
+
+        }
 
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
 
@@ -57,29 +85,64 @@ public class State implements IState{
 
         newBoard.put(from, new Pawn(ring.getTeam()));
 
-        List<Coordinate> path = from.between(mode,to);
-
-        for (Coordinate c : path){
+        List<Coordinate> path = from.between(mode, to);
+        for (Coordinate c : path) {
             Token t = newBoard.get(c);
-            if(t instanceof Pawn pawn){
+            if (t instanceof Pawn pawn) {
                 Pawn flipped = (Pawn) pawn.clone();
                 flipped.changeTeam();
                 newBoard.put(c, flipped);
             }
         }
 
-        newBoard.put(to,ring.clone());
-        Team nextTurn;
 
-        if(turn == Team.WHITE) nextTurn = Team.BLACK;
+        newBoard.put(to, ring.clone());
+        Team nextTurn;
+        if (turn == Team.WHITE) nextTurn = Team.BLACK;
         else nextTurn = Team.WHITE;
 
-        return new State(newBoard,nextTurn,);
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
+
+        return new State(newBoard, nextTurn, newLines, mode);
+
+
     }
+
 
     @Override
     public Set<Coordinate> availableMoves(Coordinate from) {
-        return Set.of();
+        Set<Coordinate> result = new HashSet<>();
+        for (Direction dir : Direction.values()) {
+            try {
+
+                Coordinate current = from.toDir(mode, dir);
+                boolean hasJumpedPawn = false;
+                while (isInFiled(current)) {
+                    Token t = board.get(current);
+                    if (t instanceof Ring) {
+                        break;
+                    } else if (t instanceof Pawn) {
+                        hasJumpedPawn = true;
+                        current = current.toDir(mode, dir);
+                    } else {
+                        if (!hasJumpedPawn) {
+                            result.add(current);
+                        }
+                        current = current.toDir(mode, dir);
+                    }
+
+
+                }
+                if (hasJumpedPawn && isInFiled(current)) {
+                    result.add(current);
+                }
+
+
+            } catch (InvalidParameterException e) {
+                continue; // incompatble abec le mode
+            }
+        }
+        return result;
     }
 
     @Override
@@ -114,90 +177,19 @@ public class State implements IState{
 
     @Override
     public IState removeLine(RemoveLine removeLine){
-        Set<Coordinate> line = removeLine.getLine();
-        Coordinate ring = removeLine.getRing();
-
-        if (line == null || line.size() != 5) {
-            throw new RuntimeException("La ligne doit contenir exactement 5 cases");
-        }
-        Team lineTeam = null;
-        for (Coordinate c : line) {
-            Token t = board.get(c);
-            if (!(t instanceof Pawn)) {
-                throw new RuntimeException("La ligne ne contient pas que des pions");
-            }
-            if (lineTeam == null) {
-                lineTeam = t.getTeam();
-            } else if (t.getTeam() != lineTeam) {
-                throw new RuntimeException("Les pions ne sont pas tous de la même équipe");
-            }
-        }
-        Token ringToken = board.get(ring);
-        if (!(ringToken instanceof Ring) || ringToken.getTeam() != lineTeam) {
-            throw new RuntimeException("L'anneau ne correspond pas à la bonne équipe");
-        }
-
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
 
-        for (Coordinate c : line) {
-            newBoard.put(c, null);
+        for(Coordinate c : removeLine.getLine()){//Retire les pions de la ligne
+            newBoard.remove(c);
+
         }
 
-        newBoard.put(ring, null);
+        newBoard.remove(removeLine.getRing());//Retire l'anneau
+        List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
 
-        List<Set<Coordinate>> newLines = compteLesLignes(newBoard);
-
-        Team newTurn = newLines.isEmpty() ? turn.other() : turn;
-
-        return new State(newBoard, newTurn, newLines);
+        return new State(newBoard, turn, newLines,mode);
 
     }
 
-    public static List<Set<Coordinate>> compteLesLignes(Map<Coordinate, Token> board) {
-        List<Set<Coordinate>> result = new ArrayList<>();
-        Direction[] directions = {Direction.NO, Direction.NE, Direction.E};
 
-        for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
-            if (!(entry.getValue() instanceof Pawn)) continue;
-
-            Coordinate start = entry.getKey();
-            Team team = entry.getValue().getTeam();
-
-            for (Direction dir : directions) {
-                for (Direction direction : directions) {
-                    // Vérifier que c'est le début d'une ligne
-                    try {
-                        Coordinate prev = start.toDir(Mode.POINTY, dir.opposite());
-                        Token prevToken = board.get(prev);
-                        if (prevToken instanceof Pawn && prevToken.getTeam() == team) {
-                            continue;
-                        }
-                    } catch (Exception ignored) {
-                    }
-
-                    // Compter les pions consécutifs
-                    List<Coordinate> lineCoords = new ArrayList<>();
-                    lineCoords.add(start);
-
-                    try {
-                        Coordinate current = start.toDir(Mode.POINTY, dir);
-                        while (board.containsKey(current) && board.get(current) instanceof Pawn
-                                && board.get(current).getTeam() == team) {
-                            lineCoords.add(current);
-                            current = current.toDir(Mode.POINTY, dir);
-                        }
-                    } catch (Exception ignored) {
-                    }
-
-                    if (lineCoords.size() >= 5) {
-                        for (int i = 0; i <= lineCoords.size() - 5; i++) {
-                            result.add(new HashSet<>(lineCoords.subList(i, i + 5)));
-                        }
-                    }
-                }
-            }
-            return result;
-        }
-        return result;
-    }
 }
