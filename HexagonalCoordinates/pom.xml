@@ -14,8 +14,6 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
-<<<<<<< HEAD
-=======
 
     <dependencyManagement>
         <dependencies>
@@ -54,5 +52,4 @@
         </plugins>
     </build>
 
->>>>>>> Othello
 </project>
