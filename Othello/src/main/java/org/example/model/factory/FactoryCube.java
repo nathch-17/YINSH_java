@@ -30,7 +30,7 @@ public class FactoryCube implements IFactory{
         board.put(new CoordinateCube(3, -4, 1), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(5, -4, -1), new Pawn(Team.WHITE));
         board.put(new CoordinateCube(0, -2, 2), new Pawn(Team.BLACK));
-        board.put(new CoordinateCube(-1, -2, 1), new Pawn(Team.WHITE));
+        board.put(new CoordinateCube(-1, -2, 3), new Pawn(Team.WHITE));
         board.put(new CoordinateCube(2, -2, 0), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(3, -2, -1), new Ring(Team.WHITE));
         board.put(new CoordinateCube(4, -2, -2), new Ring(Team.WHITE));
@@ -105,6 +105,7 @@ public class FactoryCube implements IFactory{
         board.put(new CoordinateCube(-2, 4, -2), new Ring(Team.BLACK));
         board.put(new CoordinateCube(-2, 5, -3), new Pawn(Team.WHITE));
         board.put(new CoordinateCube(-1, 5, -4), new Pawn(Team.BLACK));
+        board.put(new CoordinateCube(0, 0, 0), new Pawn(Team.BLACK));
 
         return new State(board, Team.WHITE, IState.getPawnsLines(board), Mode.FLAT);
     }

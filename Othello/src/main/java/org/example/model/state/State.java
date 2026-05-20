@@ -288,7 +288,7 @@ public class State implements IState{
 
     }
 
-
-
-
+    public Mode getMode() {
+        return mode;
+    }
 }
