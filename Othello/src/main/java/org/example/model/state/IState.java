@@ -29,6 +29,8 @@ public interface IState {
 
     List<Coordinate> pawns(Team team);
 
+    Team winner();
+
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat
         Coordinate first = board.keySet().iterator().next();
