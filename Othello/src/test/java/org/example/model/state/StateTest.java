@@ -6,6 +6,7 @@ import iut.sae.CoordinateCube;
 import iut.sae.CoordinateDoubled;
 import org.example.model.Team;
 import org.example.model.factory.FactoryCube;
+import org.example.model.tokens.Pawn;
 import org.example.model.tokens.Ring;
 import org.example.model.tokens.Token;
 import org.junit.jupiter.api.Test;
@@ -65,24 +66,114 @@ class StateTest {
     }
 
 
-    @Test
-    void testInvalideConstructeur(){
-
-    }
 
     @Test
     void isInFiled() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c1 = new CoordinateCube(0, 0, 0);
+        Coordinate c2 = new CoordinateCube(1, -1, 0);
+        board.put(c1, new Ring(Team.WHITE));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+
+        assertTrue(state.isInFiled(c1));
+
+        assertFalse(state.isInFiled(c2));
+
+    }
+    @Test
+    void isInFiledNull() {
+        State state = new State(new HashMap<>(), Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        assertFalse(state.isInFiled(null));
     }
 
+//Pas encore de gagnant
+    @Test
+    void winnerNoRingRemoved() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        for (int i = 0; i < 5; i++) {
+            board.put(new CoordinateCube(i, -i, 0), new Ring(Team.WHITE));
+            board.put(new CoordinateCube(i, 0, -i), new Ring(Team.BLACK));
+        }
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        assertNull(state.winner());
+    }
 
 
     @Test
-    void winner() {
+    void winnerWhiteWins() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        board.put(new CoordinateCube(0, 0, 0), new Ring(Team.WHITE));
+        board.put(new CoordinateCube(1, -1, 0), new Ring(Team.WHITE));
+        for (int i = 0; i < 5; i++) {
+            board.put(new CoordinateCube(i, 0, -i), new Ring(Team.BLACK));
+        }
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        assertEquals(Team.WHITE, state.winner());
     }
 
     @Test
-    void removeToken() {
+    void winnerBlackWins() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        for (int i = 0; i < 5; i++) {
+            board.put(new CoordinateCube(i, -i, 0), new Ring(Team.WHITE));
+        }
+        board.put(new CoordinateCube(0, 0, 0), new Ring(Team.BLACK));
+        board.put(new CoordinateCube(1, 0, -1), new Ring(Team.BLACK));
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        assertEquals(Team.BLACK, state.winner());
     }
+    @Test
+    void winnerNotYetOneRingRemoved() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        for (int i = 0; i < 4; i++) {
+            board.put(new CoordinateCube(i, -i, 0), new Ring(Team.WHITE));
+        }
+        for (int i = 0; i < 5; i++) {
+            board.put(new CoordinateCube(i, 0, -i), new Ring(Team.BLACK));
+        }
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+        assertNull(state.winner());
+    }
+
+    @Test
+    void removeTokenExistingRing() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+        board.put(c, new Ring(Team.WHITE));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.removeToken(c);
+        assertNull(newState.board().get(c));
+    }
+
+    @Test
+    void removeTokenExistingPawn() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(1, -1, 0);
+        board.put(c, new Pawn(Team.BLACK));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.removeToken(c);
+        assertNull(newState.board().get(c));
+    }
+
+    @Test
+    void removeTokenEmptyCell() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.removeToken(c);
+        assertNull(newState.board().get(c));
+    }
+
+
+
 
     @Test
     void toggleToken() {
