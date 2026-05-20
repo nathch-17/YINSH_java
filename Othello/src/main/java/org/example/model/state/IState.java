@@ -1,6 +1,6 @@
 package org.example.model.state;
 
-import iut.sae.Coordinate;
+
 import org.example.model.actions.Move;
 import org.example.model.actions.RemoveLine;
 import org.example.model.tokens.Token;
