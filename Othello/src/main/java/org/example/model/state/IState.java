@@ -31,6 +31,12 @@ public interface IState {
 
     Team winner();
 
+    IState removeToken(Coordinate c);
+    IState toggleToken(Coordinate position, Team team, Class<?> token);
+
+
+
+
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat
         Coordinate first = board.keySet().iterator().next();
