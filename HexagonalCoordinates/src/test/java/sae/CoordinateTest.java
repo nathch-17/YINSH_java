@@ -11,21 +11,11 @@ import iut.sae.CoordinateCube;
 import java.util.List;
 
 import static enumeration.Direction.NO;
-<<<<<<< HEAD
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-=======
 import static org.junit.jupiter.api.Assertions.*;
->>>>>>> cd79cbfe5c70541136512f623361d9291d5c1a6f
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
-
 
 public class CoordinateTest {
 
