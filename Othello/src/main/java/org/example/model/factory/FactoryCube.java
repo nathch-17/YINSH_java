@@ -75,7 +75,7 @@ public class FactoryCube implements IFactory{
         board.put(new CoordinateCube(1, -2, 1), new Pawn(Team.WHITE));
         board.put(new CoordinateCube(2, -2, 0), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(3,-2, -1), new Ring(Team.WHITE));
-        board.put(new CoordinateCube(4, -2, 2), new Ring(Team.WHITE));
+        board.put(new CoordinateCube(4, -2, -2), new Ring(Team.WHITE));
         board.put(new CoordinateCube(-3,-1, 4), new Ring(Team.BLACK));
         board.put(new CoordinateCube(-1, -1, 2), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(0, -1, 1), new Pawn(Team.BLACK));
@@ -133,7 +133,7 @@ public class FactoryCube implements IFactory{
         board.put(new CoordinateCube(1, -2, 1), new Pawn(Team.WHITE));
         board.put(new CoordinateCube(2, -2, 0), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(3,-2, -1), new Ring(Team.WHITE));
-        board.put(new CoordinateCube(4, -2, 2), new Ring(Team.WHITE));
+        board.put(new CoordinateCube(4, -2, -2), new Ring(Team.WHITE));
         board.put(new CoordinateCube(-3,-1, 4), new Ring(Team.BLACK));
         board.put(new CoordinateCube(-1, -1, 2), new Pawn(Team.BLACK));
         board.put(new CoordinateCube(0, -1, 1), new Pawn(Team.BLACK));

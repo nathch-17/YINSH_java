@@ -133,7 +133,6 @@ public class FactoryDoubled implements IFactory{
         board.put(new CoordinateDoubled(3,11), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(3,13), new Ring(Team.WHITE));
         board.put(new CoordinateDoubled(3,15), new Ring(Team.WHITE));
-        board.put(new CoordinateDoubled(3,9), new Pawn(Team.WHITE));
         board.put(new CoordinateDoubled(4,2), new Ring(Team.BLACK));
         board.put(new CoordinateDoubled(4,6), new Pawn(Team.BLACK));
         board.put(new CoordinateDoubled(4,8), new Pawn(Team.BLACK));
