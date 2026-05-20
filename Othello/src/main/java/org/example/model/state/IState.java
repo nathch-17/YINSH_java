@@ -39,7 +39,9 @@ public interface IState {
 
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
         List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat
-        Coordinate first = board.keySet().iterator().next();
+        if(board == null || board.isEmpty()) return listeDepart;
+        Iterator<Coordinate> it = board.keySet().iterator();
+        Coordinate first = it.next();
         Mode mode;
         Direction[] directions;
         if(first instanceof CoordinateCube){

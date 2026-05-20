@@ -58,7 +58,7 @@ public class State implements IState{
     @Override
     public IState removeToken(Coordinate c) {
         Map<Coordinate, Token> newBoard = new HashMap<>(board);
-        newBoard.remove(c);
+        newBoard.put(c,null);
         List<Set<Coordinate>> newLines = IState.getPawnsLines(newBoard);
         return new State(newBoard, turn, newLines, mode);
     }
@@ -288,7 +288,7 @@ public class State implements IState{
 
     }
 
-
-
-
+    public Mode getMode() {
+        return mode;
+    }
 }
