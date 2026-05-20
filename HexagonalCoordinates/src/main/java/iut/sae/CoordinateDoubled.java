@@ -3,10 +3,12 @@ package iut.sae;
 import enumeration.Mode;
 import exception.InvalideParameterException;
 
-import java.awt.*;
-import java.util.*;
+import iut.sae.Coordinate;
+import iut.sae.Point;
+import java.util.Objects;
 
-public class CoordinateDoubled extends Coordinate{
+
+public class CoordinateDoubled extends Coordinate {
     private int y;
     private int x;
 
@@ -30,7 +32,7 @@ public class CoordinateDoubled extends Coordinate{
 
     @Override
     public Coordinate NO(Mode mode) {
-        return (mode.equals(Mode.FLAT))?new CoordinateDoubled(x,y-2):new CoordinateDoubled(x-1,y-1);
+        return new CoordinateDoubled(x - 1, y - 1);
     }
 
     @Override
@@ -52,15 +54,16 @@ public class CoordinateDoubled extends Coordinate{
 
     @Override
     public Coordinate N(Mode mode) {
-        if(mode.equals(Mode.POINTY)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
-        return new CoordinateDoubled(x-1,y-1);
+        if (mode.equals(Mode.POINTY))
+            throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateDoubled(x - 2, y);
     }
 
     @Override
     public Coordinate S(Mode mode) {
-        if(mode.equals(Mode.POINTY)) throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
-        return new CoordinateDoubled(x+1,y+1);
-
+        if (mode.equals(Mode.POINTY))
+            throw new InvalideParameterException("Le mode :"+mode+"n'est pas accepté");
+        return new CoordinateDoubled(x + 2, y);
     }
 
     @Override
@@ -70,7 +73,7 @@ public class CoordinateDoubled extends Coordinate{
 
     @Override
     public Coordinate SE(Mode mode) {
-        return (mode.equals(Mode.FLAT))?new CoordinateDoubled(x,y+2):new CoordinateDoubled(x+1,y+1);
+        return new CoordinateDoubled(x + 1, y + 1);
     }
 
     @Override

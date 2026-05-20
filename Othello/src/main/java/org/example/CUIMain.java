@@ -1,5 +1,7 @@
 package org.example;
 
+import enumeration.Direction;
+import enumeration.Mode;
 import iut.sae.Coordinate;
 import iut.sae.CoordinateDoubled;
 import iut.sae.Point;
@@ -16,13 +18,14 @@ import java.util.*;
 
 public class CUIMain {
 
+    private static Map<String, Coordinate> posToCoord = new HashMap<>();
+
     public static void main(String[] args) {
         IFactory factory = new FactoryDoubled();
         Model model = new Model(factory.emptyState());
         afficherPlateau(model);
-/*
-        Model newmodel = placerAnneauxAleatoires(model.clone());
-        afficherPlateau(newmodel);
+
+        model = placerAnneauxAleatoires(model.clone());
 
         Scanner scanner = new Scanner(System.in);
 
@@ -36,16 +39,41 @@ public class CUIMain {
 
             System.out.println("Tour de : " + model.getTurn());
 
-            System.out.print("From (row col) : ");
-            int fromRow = scanner.nextInt();
-            int fromCol = scanner.nextInt();
+            Coordinate from = null;
+            while (from == null) {
+                System.out.print("Ring (row col) : ");
+                int r = scanner.nextInt(), c = scanner.nextInt();
+                Coordinate candidate = new CoordinateDoubled(r, c);
+                if (!model.isInField(candidate)) {
+                    System.out.println("Case hors terrain, réessaie.");
+                } else if (!(model.getTokenAt(candidate) instanceof Ring)) {
+                    System.out.println("Pas d'anneau ici, réessaie.");
+                } else if (((Ring) model.getTokenAt(candidate)).getTeam() != model.getTurn()) {
+                    System.out.println("Cet anneau n'est pas le tien, réessaie.");
+                } else {
+                    from = candidate;
+                }
+            }
 
-            System.out.print("To (row col) : ");
-            int toRow = scanner.nextInt();
-            int toCol = scanner.nextInt();
+            Set<Coordinate> moves = model.getCurrentState().availableMoves(from);
+            System.out.print("Cases accessibles : ");
+            for (Coordinate m : moves) {
+                Point p = m.to2DCoordinate();
+                System.out.print("[" + p.x() + "," + p.y() + "] ");
+            }
+            System.out.println();
 
-            Coordinate from = new CoordinateDoubled(fromRow, fromCol);
-            Coordinate to   = new CoordinateDoubled(toRow, toCol);
+            Coordinate to = null;
+            while (to == null) {
+                System.out.print("Vers (row col) : ");
+                int r = scanner.nextInt(), c = scanner.nextInt();
+                Coordinate candidate = new CoordinateDoubled(r, c);
+                if (!moves.contains(candidate)) {
+                    System.out.println("Case non accessible, réessaie.");
+                } else {
+                    to = candidate;
+                }
+            }
 
             model.moveRing(from, to);
 
@@ -59,7 +87,7 @@ public class CUIMain {
                 Set<Coordinate> line = model.getCurrentState().lines().get(0);
                 model.removeLine(line, ring);
             }
-        }*/
+        }
     }
 
     static void afficherPlateau(Model model) {
@@ -76,33 +104,41 @@ public class CUIMain {
             maxCol = Math.max(maxCol, p.y());
         }
 
-        int rows = maxRow - minRow + 1;
-        int cols = maxCol - minCol + 1;
-        char[][] grid = new char[rows][cols];
-        for (char[] row : grid) Arrays.fill(row, ' ');
-
-        for (Map.Entry<Coordinate, Token> entry : board.entrySet()) {
-            Point p = entry.getKey().to2DCoordinate();
-            int row = p.x() - minRow;
-            int col = p.y() - minCol;
-
-            Token token = entry.getValue();
-            char symbol;
-            if (token == null)                symbol = '□';
-            else if (token instanceof Ring r)  symbol = r.getTeam() == Team.WHITE ? '◎' : '◉';
-            else if (token instanceof Pawn pw) symbol = pw.getTeam() == Team.WHITE ? '○' : '●';
-            else                               symbol = '□';
-
-            grid[row][col] = symbol;
+        System.out.print("    ");
+        for (int c = minCol; c <= maxCol; c++) {
+            System.out.printf("%3d", c);
         }
+        System.out.println();
 
-        for (char[] row : grid){
-            System.out.println(new String(row));
+        for (int r = minRow; r <= maxRow; r++) {
+            System.out.printf("%2d  ", r);
+            for (int c = minCol; c <= maxCol; c++) {
+                Coordinate found = null;
+                for (Coordinate coord : board.keySet()) {
+                    Point p = coord.to2DCoordinate();
+                    if (p.x() == r && p.y() == c) {
+                        found = coord;
+                        break;
+                    }
+                }
 
+                if (found == null) {
+                    System.out.print("   ");
+                } else {
+                    Token token = board.get(found);
+                    char symbol;
+                    if (token == null)                 symbol = '□';
+                    else if (token instanceof Ring rg) symbol = rg.getTeam() == Team.WHITE ? '◎' : '◉';
+                    else if (token instanceof Pawn pw) symbol = pw.getTeam() == Team.WHITE ? '○' : '●';
+                    else                               symbol = '□';
+                    System.out.printf("  %c", symbol);
+                }
+            }
+            System.out.println();
         }
         System.out.println();
     }
-/*
+
     static Model placerAnneauxAleatoires(Model model) {
         Random random = new Random();
 
@@ -116,7 +152,7 @@ public class CUIMain {
         while (placesWhite < 5) {
             Coordinate c = cases.get(index++);
             if (state.board().get(c) == null) {
-                state = state.toggleToken(c, Ring.class, Team.WHITE);
+                state = state.toggleToken(c, Team.WHITE, Ring.class);
                 placesWhite++;
             }
         }
@@ -125,7 +161,7 @@ public class CUIMain {
         while (placesBlack < 5) {
             Coordinate c = cases.get(index++);
             if (state.board().get(c) == null) {
-                state = state.toggleToken(c, Ring.class, Team.BLACK);
+                state = state.toggleToken(c, Team.BLACK,Ring.class);
                 placesBlack++;
             }
         }
@@ -133,5 +169,5 @@ public class CUIMain {
         model.setCurrentState(state);
         return model;
     }
- */
+
 }

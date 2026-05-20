@@ -30,16 +30,16 @@ public class FactoryDoubled implements IFactory{
     public IState emptyState() {
         Map<Coordinate, Token> board = new HashMap<>();
 
-        for (int y = 0; y <= 10; y++) {
-            int rayon = 5 - Math.abs(5 - y);
+        for (int row = 0; row <= 10; row++) {
+            int rayon = 5 - Math.abs(5 - row);
             int colStart = 9 - (5 + rayon);
-            int colEnd = 9 + (5 + rayon);
-            for (int x = colStart; x <= colEnd; x += 2) {
-                board.put(new CoordinateDoubled(y, x), null);
+            int colEnd   = 9 + (5 + rayon);
+            for (int col = colStart; col <= colEnd; col += 2) {
+                board.put(new CoordinateDoubled(row, col), null);
             }
         }
 
-        return new State(board, Team.WHITE, new ArrayList<>(), Mode.POINTY);
+        return new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
     }
 
     @Override

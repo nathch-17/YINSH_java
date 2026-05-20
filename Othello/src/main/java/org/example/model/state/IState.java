@@ -38,14 +38,14 @@ public interface IState {
 
 
     static List<Set<Coordinate>> getPawnsLines(Map<Coordinate, Token> board) {
-        List<Set<Coordinate>>listeDepart = new ArrayList<>();//Liste vide de résultat
+        List<Set<Coordinate>>listeDepart = new ArrayList<>();
         Coordinate first = board.keySet().iterator().next();
         Mode mode;
         Direction[] directions;
         if(first instanceof CoordinateCube){
             mode = Mode.FLAT;
         }else{
-            mode = Mode.POINTY;
+            mode = Mode.FLAT;
         }
 
         if (mode == Mode.FLAT){
@@ -69,8 +69,8 @@ public interface IState {
                     for(int i = 0; i<4;i++){
                         current = current.toDir(mode, d);
 
-                        if(board.containsKey(current) && board.get(current) instanceof Pawn p && p.getTeam()== startTeam){ //Verifie d'abord si elle existe dans la map puis Si la case courante est un pion de la meme equipe que celui de depart
-                            line.add(current); // on l'ajoute a notre line
+                        if(board.containsKey(current) && board.get(current) instanceof Pawn p && p.getTeam()== startTeam){
+                            line.add(current);
                         }else{
                             valid = false;
                             break;
