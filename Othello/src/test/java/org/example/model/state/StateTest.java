@@ -176,8 +176,56 @@ class StateTest {
 
 
     @Test
-    void toggleToken() {
+    void toggleTokenPlacesRingOnEmptyCell() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.toggleToken(c, Team.WHITE, Ring.class);
+        assertNotNull(newState.board().get(c));
+        assertInstanceOf(Ring.class, newState.board().get(c));
+        assertEquals(Team.WHITE, newState.board().get(c).getTeam());
     }
+
+    @Test
+    void toggleTokenRemovesSameTokenSameTeam() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+        board.put(c, new Ring(Team.WHITE));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.toggleToken(c, Team.WHITE, Ring.class);
+        assertNull(newState.board().get(c));
+    }
+
+    @Test
+    void toggleTokenReplacesDifferentTeam() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+        board.put(c, new Ring(Team.WHITE));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.toggleToken(c, Team.BLACK, Ring.class);
+        assertNotNull(newState.board().get(c));
+        assertEquals(Team.BLACK, newState.board().get(c).getTeam());
+    }
+
+    @Test
+    void toggleTokenReplacesDifferentTokenType() {
+        Map<Coordinate, Token> board = new HashMap<>();
+        Coordinate c = new CoordinateCube(0, 0, 0);
+        board.put(c, new Ring(Team.WHITE));
+
+        State state = new State(board, Team.WHITE, new ArrayList<>(), Mode.FLAT);
+
+        IState newState = state.toggleToken(c, Team.WHITE, Pawn.class);
+        assertNotNull(newState.board().get(c));
+        assertInstanceOf(Pawn.class, newState.board().get(c));
+    }
+
 
     @Test
     void testEquals() {
